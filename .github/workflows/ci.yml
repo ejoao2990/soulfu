@@ -268,12 +268,28 @@ jobs:
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
 
+      # Before the test version, which is built in the same place
       - name: Name the APK
         run: |
           # The same version as in CMakeLists.txt
           version=$(git log -1 --abbrev=7 --date=format:%Y.%m.%d --format="%cd+$(git rev-list --count HEAD).g%h")
           mkdir -p dist
           cp android/app/build/outputs/apk/debug/app-debug.apk "dist/soulfu-${version}-android-arm64-debug.apk"
+          echo "SOULFU_APK_VERSION=${version}" >> "$GITHUB_ENV"
+
+      # The game with the test menu (soulfu-teste/), an app of its own
+      - name: Build SoulFu-Teste
+        run: |
+          (cd android && ./gradlew assembleDebug -Pteste --no-daemon)
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/SoulFu-Teste-${SOULFU_APK_VERSION}-android-arm64-debug.apk"
+
+      - name: Check that only SoulFu-Teste has the test menu
+        run: |
+          mkdir check
+          unzip -p dist/soulfu-*.apk assets/datafile.sdf > check/normal.sdf
+          unzip -p dist/SoulFu-Teste-*.apk assets/datafile.sdf > check/teste.sdf
+          cmp check/normal.sdf build/android-data/datafile.sdf
+          if cmp -s check/normal.sdf check/teste.sdf; then echo "SoulFu-Teste has no test menu"; exit 1; fi
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

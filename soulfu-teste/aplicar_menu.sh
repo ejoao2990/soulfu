@@ -2,6 +2,7 @@
 # Coloca o menu de testes em uma COPIA da pasta datadir do jogo.
 #   aplicar_menu.sh <copia do datadir>
 set -eu
+export LC_ALL=C      # Mesma ordem e mesmos bytes em qualquer computador
 aqui="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 dados="$1"
 cp "$aqui/WTESTE.SRC" "$dados/WTESTE.SRC"

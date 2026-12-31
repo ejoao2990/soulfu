@@ -9,9 +9,16 @@ ABRIR
   mapa e cria monstros.
   Para usar os 8 personagens, digite antes a frase do menu inicial.
 
+CELULAR ANDROID
+  O GitHub monta o aplicativo "SoulFu-Teste" a cada envio e o coloca em
+  Releases. Ele fica instalado ao lado do SoulFu normal. Na partida, toque em
+  "Testes F7", no alto da tela.
+  Se o Android não deixar atualizar, desinstale o SoulFu-Teste antigo antes.
+  Isso apaga os jogos salvos dele.
+
 JOGAR ONLINE
   Os dois jogadores precisam do mesmo SoulFu-Teste. Ele não conecta com o
-  jogo normal.
+  jogo normal. Quem cria a partida usa o menu; o botão "Trocar" escolhe o jogador.
 
 GERAR O JOGO (só para quem baixou o código)
   1. Instale o MSYS2 em C:\msys64 (https://www.msys2.org).

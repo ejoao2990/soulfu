@@ -16,6 +16,9 @@ def gitOutput(String... args) {
 def gitCommitCount = gitOutput('rev-list', '--count', 'HEAD')
 def gitVersion = gitOutput('log', '-1', '--abbrev=7', '--date=format:%Y.%m.%d', "--format=%cd+${gitCommitCount}.g%h".toString())
 
+// -Pteste builds SoulFu-Teste, the game with the test menu (see soulfu-teste/), as an app of its own.
+def teste = project.hasProperty('teste')
+
 android {
     namespace 'com.game.soulfu'
     // Use the NDK named by ANDROID_NDK_HOME when it is set (GitHub's runners set
@@ -32,6 +35,12 @@ android {
         targetSdk 34
         versionCode gitCommitCount ? gitCommitCount.toInteger() : 1
         versionName gitVersion ?: "unknown"
+        manifestPlaceholders = [appLabel: '@string/app_name']
+        if (teste) {
+            applicationIdSuffix '.teste'
+            versionNameSuffix '-teste'
+            manifestPlaceholders = [appLabel: 'SoulFu-Teste']
+        }
 
         // 1. Configure CMake arguments & specify ABI architectures
         externalNativeBuild {
@@ -75,6 +84,7 @@ task makeData(type: Exec) {
     description = 'Builds datafile.sdf with the desktop CMake build (data tools and data only) and copies it into the assets'
     // Points to repository root: soulfu/
     workingDir "$projectDir/../.."
+    environment 'SOULFU_TESTE', teste ? '1' : ''
     commandLine 'bash', '-c', '''
         set -e
         for tool in cmake cc; do
@@ -87,7 +97,11 @@ task makeData(type: Exec) {
         cmake -S . -B build/android-data -DCMAKE_BUILD_TYPE=Release -DSOULFU_BUILD_GAME=OFF -DSOULFU_TESTS=OFF
         cmake --build build/android-data --target data
         mkdir -p android/app/src/main/assets
-        cp build/android-data/datafile.sdf android/app/src/main/assets/datafile.sdf
+        if [ -n "$SOULFU_TESTE" ]; then
+            bash soulfu-teste/dados.sh build/android-data android/app/src/main/assets/datafile.sdf
+        else
+            cp build/android-data/datafile.sdf android/app/src/main/assets/datafile.sdf
+        fi
     '''
 }
 
