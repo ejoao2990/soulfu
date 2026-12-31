@@ -1,1 +1,6 @@
 *.src text eol=lf
+# The script compiler doesn't accept CRLF, which Git for Windows makes by default
+datadir/*.TXT text eol=lf
+datadir/*.DAT -text
+language/** text eol=lf
+*.sh text eol=lf

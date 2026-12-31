@@ -1,0 +1,614 @@
+// <ZZ> SoulFu-Teste: test menu, only in the test version (see LEIA-ME.txt), never
+// in datadir.  WMESSAGE calls Gancho() and Botao() every frame.
+
+#define aba        self.stat00l
+#define alvo       self.stat00h
+#define categoria  self.stat01l
+#define area       self.stat01h
+#define fechar     self.stat02h
+#define aviso      self.stat02l
+#define avisotempo self.stat03w
+#define invencivel self.stat10l   // In WMESSAGE's window:  one bit for each player
+
+#define KEY_F7 64
+
+#define LARG 44
+#define ALT  26
+
+#define AVISO_CHEIA  1
+#define AVISO_FRASE  2
+#define AVISO_FEITO  3
+
+
+//-----------------------------------------------------------------------
+Spawn()
+  int self
+  self = FindSelf()
+  aba = 0
+  fechar = FALSE
+  alvo = 0
+  categoria = 0
+  area = 1
+  aviso = 0
+  avisotempo = 0
+
+
+//-----------------------------------------------------------------------
+int AbreFecha()
+  int janela
+  janela = FindWindow(65535, "FILE:WTESTE.RUN")
+  ButtonSound()
+  if(janela)
+    janela.stat02h = TRUE
+  else
+    Spawn(WINDOW, SystemGet(SYS_SCREENPARAMS, 0, 2) / 2, 150.0, 1.0, "FILE:WTESTE.RUN")
+
+
+//-----------------------------------------------------------------------
+// Runs inside WMESSAGE:  the F7 key, and the invincible players
+int Gancho()
+  int self, i, bit, jogador
+  self = FindSelf()
+  if(SystemGet(SYS_KEYPRESSED, KEY_F7, 0))
+    AbreFecha()
+  if(invencivel)
+    i = 0
+    bit = 1
+    while(i < 4)
+      if(invencivel & bit)
+        jogador = FindByIndex(SystemGet(SYS_LOCALPLAYER, i, 0))
+        if(jogador)
+          // Resists everything...  Refaz() gives the real numbers back
+          jogador.defedge = 127
+          jogador.defbash = 127
+          jogador.defacid = 127
+          jogador.deffire = 127
+          jogador.defice = 127
+          jogador.defvolt = 127
+          jogador.defwoun = 127
+      bit = bit<<1
+      i++
+
+
+//-----------------------------------------------------------------------
+// Runs inside WMESSAGE:  the button next to the title of the message panel
+int Botao(int x)
+  WindowBorder(FALSE, x+1, 5.7, 9, 1, BORDER_LOW_TITLE)
+  WindowString(YELLOW, 0.0, 0.1, "Testes F7")
+  if(WindowImage(0.0, 0.0, 9.0, 1.0, NULL, NULL, 0) == 255)
+    AbreFecha()
+
+
+//-----------------------------------------------------------------------
+int Avisa(int qual)
+  int self
+  self = FindSelf()
+  aviso = qual
+  avisotempo = 240
+  if(qual == AVISO_FEITO)
+    avisotempo = 60
+    ButtonSound()
+  else
+    BuzzerSound()
+
+
+//-----------------------------------------------------------------------
+int Refaz(int jogador)
+  int index
+  index = FindIndex(jogador)
+  SystemSet(SYS_CHARFASTFUNCTION, index, 0, FAST_FUNCTION_MODELSETUP)
+  SystemSet(SYS_CHARFASTFUNCTION, index, 0, FAST_FUNCTION_DEFENSERATING)
+
+
+//-----------------------------------------------------------------------
+int Cura(int jogador)
+  jogador.hitstap = 0
+  jogador.manatap = 0
+  jogador.hits = jogador.hitsmax
+  jogador.mana = jogador.manamax
+  jogador.pstimer = 0
+  jogador.pttimer = 0
+  jogador.food = MAX_FOOD
+
+
+//-----------------------------------------------------------------------
+int Maximo(int jogador)
+  // Virtues are left alone:  a full one forbids things (Courage forbids healing potions)
+  jogador.level = 10
+  jogador.exp = 10000
+  jogador.statpts = 0
+  jogador.hitsmax = 50
+  jogador.manamax = 50
+  jogador.manacst = 1
+  jogador.str = 50
+  jogador.dex = 50
+  jogador.int = 50
+  jogador.money = 1000
+  jogador.keys = MAX_KEYS
+  jogador.vflags = jogador.vflags | VIRTUE_FLAG_HITS
+  Cura(jogador)
+
+
+//-----------------------------------------------------------------------
+int Virtudes(int jogador, int valor)
+  jogador.vircomp = valor
+  jogador.virdill = valor
+  jogador.virhono = valor
+  jogador.virfait = valor
+  jogador.vircour = valor
+
+
+//-----------------------------------------------------------------------
+int TrocaClasse(int jogador, int classe)
+  int i
+  // The 8 classes stay behind the Niceware phrase, like in the normal game
+  if(classe > 1 && SystemGet(SYS_PAYINGCUSTOMER, 0, 0) == FALSE)
+    Avisa(AVISO_FRASE)
+    return FALSE
+  i = 224
+  while(i < 249)
+    if(i < 240 || i > 241)
+      FileWriteByte(jogador, i, ITEM_NONE)
+    i++
+  jogador.class = classe
+  jogador.manacst = 1
+  jogador.level = 1
+  jogador.exp = 0
+  jogador.statpts = 0
+  SystemSet(SYS_CHARFASTFUNCTION, FindIndex(jogador), 0, FAST_FUNCTION_SPAWN)
+  Cura(jogador)
+  Refaz(jogador)
+  Avisa(AVISO_FEITO)
+  return TRUE
+
+
+//-----------------------------------------------------------------------
+int EscreveNumero(float x, float y, int nome, int valor, int maximo)
+  StringClear(String(0))
+  StringAppend(String(0), nome, 256)
+  StringAppend(String(0), " ", 256)
+  StringAppendNumber(String(0), valor, 256)
+  if(maximo >= 0)
+    StringAppend(String(0), "/", 256)
+    StringAppendNumber(String(0), maximo, 256)
+  WindowString(WHITE, x, y, String(0))
+
+
+//-----------------------------------------------------------------------
+int AbaPersonagem(int jogador)
+  int self, i, bit, janela, liga
+  float x, y
+  self = FindSelf()
+
+  EscreveNumero( 0.5, 4.8, "Nível", jogador.level, -1)
+  EscreveNumero(10.0, 4.8, "Vida", jogador.hits, jogador.hitsmax)
+  EscreveNumero(21.0, 4.8, "Mana", jogador.mana, jogador.manamax)
+  EscreveNumero(32.0, 4.8, "Ferimento", jogador.hitstap, -1)
+  EscreveNumero( 0.5, 6.0, "Força", jogador.str, -1)
+  EscreveNumero(10.0, 6.0, "Destreza", jogador.dex, -1)
+  EscreveNumero(21.0, 6.0, "Intelig.", jogador.int, -1)
+  EscreveNumero(34.0, 6.0, "Pontos", jogador.statpts, -1)
+
+  if(ButtonImage(0,  0.0, 7.5, 22.0, 2.0, "Melhorar ao máximo") == 255)
+    Maximo(jogador)
+    Avisa(AVISO_FEITO)
+  if(ButtonImage(0, 22.0, 7.5, 22.0, 2.0, "Curar tudo") == 255)
+    Cura(jogador)
+    Avisa(AVISO_FEITO)
+  if(ButtonImage(0,  0.0, 9.5, 22.0, 2.0, "Ganhar 5 pontos") == 255)
+    if(jogador.statpts < 200)
+      jogador.statpts = jogador.statpts + 5
+    Avisa(AVISO_FEITO)
+  if(ButtonImage(0, 22.0, 9.5, 22.0, 2.0, "Dinheiro e chaves") == 255)
+    jogador.money = 1000
+    jogador.keys = MAX_KEYS
+    Avisa(AVISO_FEITO)
+  if(ButtonImage(0,  0.0,11.5, 22.0, 2.0, "Perder 1 de vida") == 255)
+    if(jogador.hits > 1)
+      jogador.hits--
+      Avisa(AVISO_FEITO)
+    else
+      BuzzerSound()
+  if(ButtonImage(0, 22.0,11.5, 22.0, 2.0, "Ganhar 1 ferimento") == 255)
+    if(jogador.hitstap+1 < jogador.hitsmax)
+      jogador.hitstap++
+      if(jogador.hits > jogador.hitsmax-jogador.hitstap)
+        jogador.hits = jogador.hitsmax-jogador.hitstap
+      Avisa(AVISO_FEITO)
+    else
+      BuzzerSound()
+  if(ButtonImage(0,  0.0,13.5, 22.0, 2.0, "Todas as virtudes") == 255)
+    Virtudes(jogador, 255)
+    Avisa(AVISO_FEITO)
+  if(ButtonImage(0, 22.0,13.5, 22.0, 2.0, "Tirar as virtudes") == 255)
+    Virtudes(jogador, 0)
+    Avisa(AVISO_FEITO)
+  if(ButtonImage(0,  0.0,15.5, 22.0, 2.0, "Devolver a reza") == 255)
+    jogador.vflags = jogador.vflags | VIRTUE_FLAG_HITS
+    Avisa(AVISO_FEITO)
+
+  janela = FindWindow(65535, "FILE:WMESSAGE.RUN")
+  if(janela)
+    bit = 1<<alvo
+    liga = janela.stat10l & bit
+    if(liga)
+      if(ButtonImage(0, 22.0,15.5, 22.0, 2.0, "Invencível: sim") == 255)
+        janela.stat10l = janela.stat10l - bit
+        Refaz(jogador)
+        ButtonSound()
+    else
+      if(ButtonImage(0, 22.0,15.5, 22.0, 2.0, "Invencível: não") == 255)
+        janela.stat10l = janela.stat10l | bit
+        ButtonSound()
+
+  WindowString(YELLOW, 0.5, 18.2, "Trocar de personagem (recomeça do nível 1):")
+  i = 0
+  while(i < 8)
+    x = (i%4)*11.0
+    y = 19.5 + (i/4)*2.0
+    if(jogador.class == i)
+      ButtonImage(252, x, y, 11.0, 2.0, StringLanguage(LANG_CLASS_SOLDIER+i))
+    else
+      if(ButtonImage(0, x, y, 11.0, 2.0, StringLanguage(LANG_CLASS_SOLDIER+i)) == 255)
+        TrocaClasse(jogador, i)
+    i++
+
+
+//-----------------------------------------------------------------------
+int UmItem(int jogador, int item, float x, float y, float tam)
+  int c, sobre
+  // Free numbers have no icon
+  if(SystemGet(SYS_ITEMREGISTRYICON, item, 0) == NULL)
+    return FALSE
+  c = WindowImage(x, y, tam, tam, SystemGet(SYS_ITEMREGISTRYICON, item, 0), NULL, 1)
+  sobre = SystemGet(SYS_ITEMREGISTRYOVERLAY, item, 0)
+  if(sobre)
+    WindowMegaImage(x+tam*0.4, y+tam*0.4,  x+tam, y+tam*0.4,  x+tam, y+tam,  x+tam*0.4, y+tam,  0.0,0.0,  1.0,1.0,  WHITE, ALPHA_NONE, sobre)
+  if(c)
+    if(SystemGet(SYS_ITEMREGISTRYNAME, item, 0))
+      // The name of the item under the mouse, for AbaItens() to write
+      StringClear(String(2))
+      StringAppend(String(2), NAME_STRING, 44)
+  if(c == 255)
+    if(GiveItemToCharacter(jogador, item))
+      Avisa(AVISO_FEITO)
+    else
+      Avisa(AVISO_CHEIA)
+  return TRUE
+
+
+//-----------------------------------------------------------------------
+int AbaItens(int jogador)
+  int self, i, item, livres, tipo
+  self = FindSelf()
+  StringClear(String(2))
+
+  i = 0
+  while(i < 4)
+    if(i == 0)
+      tipo = "Armas"
+    if(i == 1)
+      tipo = "Magias"
+    if(i == 2)
+      tipo = "Proteção"
+    if(i == 3)
+      tipo = "Outros"
+    if(categoria == i)
+      ButtonImage(252, i*11.0, 4.5, 11.0, 2.0, tipo)
+    else
+      if(ButtonImage(0, i*11.0, 4.5, 11.0, 2.0, tipo) == 255)
+        categoria = i
+        ButtonSound()
+    i++
+
+  if(categoria == 0)
+    // One column for each weapon, one line for each variant
+    i = 0
+    while(i < 96)
+      UmItem(jogador, ITEM_DAGGER+i, 1.0+(i/8)*3.55, 7.0+(i%8)*1.95, 1.9)
+      i++
+  if(categoria == 1)
+    i = 0
+    while(i < 24)
+      UmItem(jogador, ITEM_SPELL_MISSILE+i, 3.0+(i%6)*6.8, 7.2+(i/6)*3.8, 3.5)
+      i++
+  if(categoria == 2)
+    // Four variants of each, ten to a line
+    i = 0
+    while(i < 76)
+      tipo = i/4
+      UmItem(jogador, ITEM_SHIELD+i, 1.2+(tipo%10)*4.25, 7.0+((tipo/10)*4 + (i&3))*1.95, 1.9)
+      i++
+  if(categoria == 3)
+    i = 0
+    while(i < 55)
+      item = 1+i
+      if(item > 47)
+        item = item+76
+      UmItem(jogador, item, 1.0+(i%10)*4.3, 7.2+(i/10)*2.6, 2.4)
+      i++
+
+  if(avisotempo == 0)
+    WindowString(WHITE, 0.5, 24.9, String(2))
+
+  livres = 0
+  i = 224
+  while(i < 240)
+    if(FileReadByte(jogador, i) == ITEM_NONE)
+      livres++
+    i++
+  EscreveNumero(0.5, 23.3, "Lugares livres:", livres, 16)
+  // Keeps the skills (pray, kiss, tinker...)
+  if(ButtonImage(0, 32.0, 22.8, 12.0, 2.0, "Esvaziar") == 255)
+    i = 224
+    while(i < 240)
+      if(FileReadByte(jogador, i) > ITEM_TINKER)
+        FileWriteByte(jogador, i, ITEM_NONE)
+      i++
+    Avisa(AVISO_FEITO)
+
+
+//-----------------------------------------------------------------------
+int NomeDaArea(int qual)
+  if(qual == AREA_SUMMON)
+    return "Castelo"
+  if(qual == AREA_CELLAR)
+    return "Porão"
+  if(qual == AREA_SEWERS)
+    return "Esgoto"
+  if(qual == AREA_CAVES)
+    return "Cavernas"
+  if(qual == AREA_UPPER)
+    return "Masm.alta"
+  if(qual == AREA_LOWER)
+    return "Masm.baixa"
+  if(qual == AREA_MINES)
+    return "Minas"
+  if(qual == AREA_ABYSS_1)
+    return "Abismo 1"
+  if(qual == AREA_ABYSS_2)
+    return "Abismo 2"
+  if(qual == AREA_ABYSS_3)
+    return "Abismo 3"
+  return "Abismo 4"
+
+
+//-----------------------------------------------------------------------
+int RevelaMapa()
+  int i, total, janela
+  total = MAPGEN.GetNumberOfRooms()
+  i = 0
+  while(i < total)
+    SystemSet(SYS_MAPROOM, i, MAP_ROOM_UPDATE_FLAGS, MAPGEN.GetRoomFlags(i) | MAP_ROOM_FLAG_FOUND)
+    i++
+  janela = FindWindow(65535, "FILE:WAUTOMAP.RUN")
+  if(janela)
+    janela.stat09h = TRUE
+
+
+//-----------------------------------------------------------------------
+// Takes the players and their helpers to a room, just inside its first door
+int VaiParaSala(int sala)
+  int i, porta, vizinha, antiga, alguem, dono, vai
+  float x, y, z
+
+  antiga = MAPGEN.GetCurrentRoom()
+  CDOOR.ChangeRoom(sala, FALSE)
+
+  vizinha = 65535
+  porta = 0
+  while(porta < 5)
+    i = MAPGEN.GetRoomDoorDestination(sala, porta)
+    if(vizinha == 65535 && i < MAPGEN.GetNumberOfRooms())
+      vizinha = i
+    porta++
+  if(vizinha != 65535)
+    x = MAPGEN.GetRoomDoorXYZ(sala, vizinha, 0, 8.0)
+    y = MAPGEN.GetRoomDoorXYZ(sala, vizinha, 1, 8.0)
+    z = MAPGEN.GetRoomDoorXYZ(sala, vizinha, 2, 8.0)
+    i = 0
+    while(i < MAX_CHARACTER)
+      alguem = FindByIndex(i)
+      if(alguem)
+        vai = IndexIsLocalPlayer(i)
+        if(!vai && alguem.team == TEAM_GOOD)
+          vai = IndexIsLocalPlayer(alguem.owner)
+        if(vai)
+          alguem.x = x
+          alguem.y = y
+          alguem.z = z
+          alguem.gotox = x
+          alguem.gotoy = y
+          alguem.hoverz = z+1.0
+          alguem.spin = MAPGEN.GetRoomDoorSpin()
+      i++
+  SystemSet(SYS_CAMERARESET, 0, 0, 0)
+  PGAMEMUS.Music(antiga, sala)
+
+
+//-----------------------------------------------------------------------
+int AbaMapa(int jogador)
+  int self, i, n, total, salas, sala, flags, chefes, nome, atual
+  float x, y
+  self = FindSelf()
+
+  if(ButtonImage(0,  0.0, 4.5, 22.0, 2.0, "Revelar todo o mapa") == 255)
+    RevelaMapa()
+    Avisa(AVISO_FEITO)
+  if(ButtonImage(0, 22.0, 4.5, 22.0, 2.0, "Abrir o mapa") == 255)
+    ButtonSound()
+    if(!FindWindow(65535, "FILE:WAUTOMAP.RUN"))
+      Spawn(WINDOW, 120.0, 150.0, 1.0, "FILE:WAUTOMAP.RUN")
+
+  // Areas that have rooms
+  total = MAPGEN.GetNumberOfRooms()
+  atual = MAPGEN.GetCurrentRoom()
+  n = 0
+  i = 0
+  while(i <= AREA_ABYSS_4)
+    salas = i < AREA_ABYSS_2
+    if(!salas)
+      sala = 0
+      while(sala < total)
+        if(SystemGet(SYS_MAPROOM, sala, MAP_ROOM_AREA) == i)
+          salas = TRUE
+        sala++
+    if(salas)
+      x = (n%4)*11.0
+      y = 7.0 + (n/4)*1.6
+      if(area == i)
+        ButtonImage(252, x, y, 11.0, 1.6, NomeDaArea(i))
+      else
+        if(ButtonImage(0, x, y, 11.0, 1.6, NomeDaArea(i)) == 255)
+          area = i
+          ButtonSound()
+      n++
+    i++
+
+  // The rooms of the chosen area
+  WindowString(YELLOW, 0.5, 11.9, "Clique em uma sala para ir até ela:")
+  n = 0
+  chefes = 0
+  sala = 0
+  while(sala < total)
+    if(SystemGet(SYS_MAPROOM, sala, MAP_ROOM_AREA) == area)
+      flags = MAPGEN.GetRoomFlags(sala)
+      nome = NOMESALA.Nome(SystemGet(SYS_MAPROOM, sala, MAP_ROOM_SRF))
+      StringClear(String(1))
+      if(flags & MAP_ROOM_FLAG_BOSS)
+        chefes++
+        StringAppend(String(1), "Chefe ", 256)
+        StringAppendNumber(String(1), chefes, 256)
+      else
+        if(flags & MAP_ROOM_FLAG_VIRTUE)
+          StringAppend(String(1), "Virtude", 256)
+        else
+          if(flags & MAP_ROOM_FLAG_DUAL_LEVEL)
+            StringAppend(String(1), "Escada", 256)
+          else
+            if((flags & MAP_ROOM_FLAG_TOWN) && area > 0)
+              StringAppend(String(1), "Cidade", 256)
+            else
+              StringAppend(String(1), nome, 256)
+      x = (n%5)*8.8
+      y = 13.2 + (n/5)*1.9
+      if(sala == atual)
+        ButtonImage(252, x, y, 8.8, 1.9, String(1))
+      else
+        if(ButtonImage(0, x, y, 8.8, 1.9, String(1)) == 255)
+          ButtonSound()
+          VaiParaSala(sala)
+          return TRUE
+      n++
+    sala++
+  return FALSE
+
+
+//-----------------------------------------------------------------------
+int AbaMonstros(int jogador)
+  int self, i, alguem
+  self = FindSelf()
+
+  WindowString(WHITE, 0.5, 5.0, "Cria qualquer monstro ao seu lado. Na")
+  WindowString(WHITE, 0.5, 6.2, "janela que abre: Mons = inimigo, Good =")
+  WindowString(WHITE, 0.5, 7.4, "do seu time, GoPoof = fechar.")
+  if(ButtonImage(0,  0.0, 9.5, 44.0, 2.0, "Criar monstros") == 255)
+    ButtonSound()
+    Spawn(WINDOW, SystemGet(SYS_SCREENPARAMS, 0, 2) / 2, 150.0, 1.0, "FILE:WMONSTER.RUN")
+    GoPoof(POOF_SELF)
+    return TRUE
+
+  WindowString(WHITE, 0.5, 13.5, "Para vencer salas e chefes com um golpe:")
+  if(ButtonImage(0,  0.0,15.0, 44.0, 2.0, "Deixar os inimigos com 1 de vida") == 255)
+    i = 0
+    while(i < MAX_CHARACTER)
+      alguem = FindByIndex(i)
+      if(alguem)
+        if(alguem.team == TEAM_MONSTER && alguem.hits > 1)
+          alguem.hits = 1
+      i++
+    Avisa(AVISO_FEITO)
+  return FALSE
+
+
+//-----------------------------------------------------------------------
+Refresh()
+  int self, i, jogador, nome, skip
+  self = FindSelf()
+
+  if(fechar)
+    GoPoof(POOF_SELF)
+    return 0
+
+  TitleBar(TRUE, 0.0, -13.0, "SoulFu-Teste")
+  WindowBorder(FALSE, -22.0, -13.0, LARG, ALT, BORDER_FULL)
+
+  // Tabs
+  i = 0
+  while(i < 4)
+    if(i == 0)
+      nome = "Personagem"
+    if(i == 1)
+      nome = "Itens"
+    if(i == 2)
+      nome = "Mapa"
+    if(i == 3)
+      nome = "Monstros"
+    if(aba == i)
+      ButtonImage(252, i*10.5, 0.0, 10.5, 2.0, nome)
+    else
+      if(ButtonImage(0, i*10.5, 0.0, 10.5, 2.0, nome) == 255)
+        aba = i
+        ButtonSound()
+    i++
+  if(ButtonImage(0, 42.0, 0.0, 2.0, 2.0, "X") == 255)
+    ButtonSound()
+    GoPoof(POOF_SELF)
+    return 0
+
+  // Which player
+  jogador = FindByIndex(SystemGet(SYS_LOCALPLAYER, alvo, 0))
+  i = 0
+  while(jogador == NULL && i < 4)
+    alvo = (alvo+1)&3
+    jogador = FindByIndex(SystemGet(SYS_LOCALPLAYER, alvo, 0))
+    i++
+  if(jogador == NULL)
+    WindowString(WHITE, 0.5, 5.0, "Espere o personagem voltar...")
+    return 0
+  StringClear(String(1))
+  StringAppend(String(1), "Jogador ", 256)
+  StringAppendNumber(String(1), alvo+1, 256)
+  StringAppend(String(1), ": ", 256)
+  StringAppend(String(1), jogador.name, 27)
+  WindowString(YELLOW, 0.5, 2.8, String(1))
+  if(NumLocalPlayer() > 1)
+    if(ButtonImage(0, 32.0, 2.2, 12.0, 2.0, "Trocar") == 255)
+      alvo = (alvo+1)&3
+      ButtonSound()
+
+  // Message line
+  if(avisotempo > 0)
+    skip = SystemGet(SYS_MAINFRAMESKIP, 0, 0)
+    if(avisotempo > skip)
+      avisotempo = avisotempo - skip
+    else
+      avisotempo = 0
+    if(aviso == AVISO_CHEIA)
+      WindowString(YELLOW, 0.5, 24.9, "Mochila cheia! Use Esvaziar.")
+    if(aviso == AVISO_FRASE)
+      WindowString(YELLOW, 0.5, 24.9, "Digite antes a frase do menu inicial.")
+    if(aviso == AVISO_FEITO)
+      WindowString(YELLOW, 0.5, 24.9, "Feito!")
+
+  if(aba == 0)
+    AbaPersonagem(jogador)
+  if(aba == 1)
+    AbaItens(jogador)
+  if(aba == 2)
+    AbaMapa(jogador)
+  if(aba == 3)
+    AbaMonstros(jogador)
+
+
+//-----------------------------------------------------------------------

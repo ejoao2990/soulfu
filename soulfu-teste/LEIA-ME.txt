@@ -1,0 +1,25 @@
+SOULFU-TESTE - versão de desenvolvedor, com menu de testes
+
+O jogo normal não tem este menu. Ele só existe aqui, nesta pasta.
+
+ABRIR
+  Dois cliques em "Abrir SoulFu-Teste.bat". Dentro do jogo, aperte F7
+  (ou clique em "Testes F7", no alto da tela).
+  O menu melhora o personagem ao máximo, cura, dá itens, muda de sala no
+  mapa e cria monstros.
+  Para usar os 8 personagens, digite antes a frase do menu inicial.
+
+JOGAR ONLINE
+  Os dois jogadores precisam do mesmo SoulFu-Teste. Ele não conecta com o
+  jogo normal.
+
+GERAR O JOGO (só para quem baixou o código)
+  1. Instale o MSYS2 em C:\msys64 (https://www.msys2.org).
+  2. Abra o "MSYS2 UCRT64" e rode, em uma linha só:
+     pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-sdl2-compat mingw-w64-ucrt-x86_64-libogg mingw-w64-ucrt-x86_64-libvorbis mingw-w64-ucrt-x86_64-libjpeg-turbo
+  3. Dois cliques em "Atualizar SoulFu-Teste.bat". Repita sempre que baixar
+     novidades do projeto, com o SoulFu-Teste fechado.
+
+PASTAS CRIADAS (não vão para o GitHub)
+  jogo   o jogo pronto
+  saves  jogos salvos desta versão, separados do SoulFu normal

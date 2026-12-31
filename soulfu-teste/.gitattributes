@@ -1,0 +1,5 @@
+# O bash e o compilador de roteiros precisam de LF
+*.sh text eol=lf
+*.SRC text eol=lf
+*.bat text eol=crlf
+*.txt text eol=crlf
