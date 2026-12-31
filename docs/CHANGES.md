@@ -32,3 +32,8 @@
 + Port to SDL2.
 + Much better joystick support thanks to MiyanoOsu.
 + Syntax definition for Sublime to add syntax highlighting for SoulFu scripting language (by Sky).
++ Wounds heal: a healing potion heals 1 point, and players recover 1 point for every 2 minutes since their last attack with a weapon, a spell, a shot or an explosive (`character_recover_wounds` in `source/charact.c`).
++ An arrow marks the enemy that a player's bow, gonne or aimed spell would be shot at (`display_aim_markers` in `source/display.c`). Hidden enemies aren't marked.
++ Players' shots miss by up to 20 degrees to each side without dexterity, and by 0.4 degrees less for every point, down to none at 50 (`autoaim_helper` in `source/runsrc.c`). Monsters and helpers aim as before.
++ Players don't get hungry while they stand still or sit on a mount that isn't told to move (`character_rests` in `source/charact.c`).
++ The version of this edition (`source/version.h`) is shown in the corner of the main and network menus, and only players with the same version can play a network game together.

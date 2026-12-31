@@ -110,6 +110,7 @@ int ButtonEvent()
 
 
 
+            rider.wdtimer = 0   // This is an attack
             AutoAim(2.0, 0.25, -(spin<<8), rider.team, rider.dex, 8192, AUTOAIM_CRUNCH)
             vx = AutoAim(0.0, 0.0, 0, 0, 0, 0, AUTOAIM_X)
             vy = AutoAim(0.0, 0.0, 0, 0, 0, 0, AUTOAIM_Y)
@@ -161,6 +162,7 @@ int ButtonEvent()
                 child.z = z + vz
                 child.flags = PART_LIGHT_ON
                 child.trail = 200
+              rider.wdtimer = 0   // This is an attack
               AutoAim(10.0, 0.25, -(spin<<8), rider.team, rider.dex, 8192, AUTOAIM_CRUNCH)
               vx = AutoAim(0.0, 0.0, 0, 0, 0, 0, AUTOAIM_X)*0.1
               vy = AutoAim(0.0, 0.0, 0, 0, 0, 0, AUTOAIM_Y)*0.1

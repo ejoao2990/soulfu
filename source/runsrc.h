@@ -9,5 +9,6 @@ void script_memory_setup(void);
 extern int x, size, slot, file_index, str_length, number_of_particles;
 extern unsigned char file[15], file_name[13], file_name2[9];
 void call_enchantment_function();
+unsigned short autoaim_find_target(float* character_xyz, unsigned short spin, unsigned char team, unsigned short cone, float* best_distance);
 
 #endif

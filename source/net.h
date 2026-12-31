@@ -27,7 +27,11 @@
 #define NET_SILENT          2000    // ms: somebody silent for this long may be replaced by a new client with the same name
 #define NET_ALL             255     // net_send: every peer that has joined (host: all clients)
 #define NET_NAME_SIZE       32      // A player name, with its terminating 0
-#define NET_PROTOCOL_VERSION 4      // Bump when messages change (the game's too); peers must match
+#include "version.h"
+
+#define NET_MESSAGES_VERSION 4      // Bump when messages change (the game's too), 15 at most
+// What peers must have in common:  the messages and the version of the game
+#define NET_PROTOCOL_VERSION ((NET_MESSAGES_VERSION << 12) | (GAME_VERSION_MAJOR*100 + GAME_VERSION_MINOR))
 
 #define NET_RELIABLE        0
 #define NET_UNRELIABLE      1

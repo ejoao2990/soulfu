@@ -492,6 +492,92 @@ void call_enchantment_function()
 }
 
 //-----------------------------------------------------------------------------------------------
+unsigned short autoaim_find_target(float* character_xyz, unsigned short spin, unsigned char team, unsigned short cone, float* best_distance)
+{
+    // <ZZ> Returns the character that a shot from character_xyz would be aimed at, or MAX_CHARACTER
+    //      if there's nobody in the cone.  Also used to mark the target (display_aim_markers).
+    unsigned short i;
+    unsigned short target;
+    unsigned short left_angle;
+    unsigned short right_angle;
+    float* target_xyz;
+    float distance_xyz[3];
+    float left_normal_xy[2];
+    float right_normal_xy[2];
+    float float_angle;
+    float left_dot;
+    float right_dot;
+    float distance;
+    float best;
+    unsigned char* target_data;
+
+
+    target = MAX_CHARACTER;
+    best = 99999999.0f;
+
+
+    // Define the cone as two planes passing through our start location...  Each
+    // plane has a different x,y normal...  Target is within' cone if dot product
+    // is positive for each plane...  More like a wedge than a cone...
+    left_angle = spin - (cone>>1);
+    float_angle = left_angle * 0.0000958737992429f;
+    left_normal_xy[X] = -((float) sin(float_angle));
+    left_normal_xy[Y] = ((float) cos(float_angle));
+
+    right_angle = spin + (cone>>1);
+    float_angle = right_angle * 0.0000958737992429f;
+    right_normal_xy[X] = ((float) sin(float_angle));
+    right_normal_xy[Y] = -((float) cos(float_angle));
+
+
+
+    // Now go through all characters in the room, looking for a target...
+    repeat(i, MAX_CHARACTER)
+    {
+        if(main_character_on[i])
+        {
+            target_data = main_character_data[i];
+            if(target_data[78] != team && target_data[65] != ACTION_RIDE && (target_data[65] < ACTION_KNOCK_OUT_BEGIN || target_data[65] > ACTION_KNOCK_OUT_END || team != TEAM_GOOD) && !((*((unsigned short*) (target_data+60))) & CHAR_NO_COLLISION))
+            {
+                // Looks like a valid character, but is it closer than our best one?
+                target_xyz = (float*) target_data;
+                distance_xyz[X] = target_xyz[X] - character_xyz[X];
+                distance_xyz[Y] = target_xyz[Y] - character_xyz[Y];
+                distance_xyz[Z] = target_xyz[Z] - character_xyz[Z];
+                distance = distance_xyz[X]*distance_xyz[X] + distance_xyz[Y]*distance_xyz[Y] + (distance_xyz[Z]*distance_xyz[Z]*0.2f);  // Actually distance squared, but that should be good enough for what we're doin'...
+                if(target_data[78] == TEAM_NEUTRAL)
+                {
+                    // Neutral targets are not as important as enemies...
+                    distance+=4.0f;
+                    distance*=4.0f;
+                }
+                if((target_xyz[Z]+target_data[175]) < room_water_level && character_xyz[Z] > room_water_level)
+                {
+                    // Targets below water are not important if character is above water...
+                    distance = best+1.0f;
+                }
+                if(distance < best)
+                {
+                    // It's pretty darn close, but is it within our cone?
+                    left_dot = distance_xyz[X]*left_normal_xy[X] + distance_xyz[Y]*left_normal_xy[Y];
+                    right_dot = distance_xyz[X]*right_normal_xy[X] + distance_xyz[Y]*right_normal_xy[Y];
+                    if(left_dot > 0.0f && right_dot > 0.0f)
+                    {
+                        // It is...  In fact, it's our best so far...
+                        target = i;
+                        best = distance;
+                    }
+                }
+            }
+        }
+    }
+
+
+    *best_distance = best;
+    return target;
+}
+
+//-----------------------------------------------------------------------------------------------
 // <ZZ> Autoaim helper function...
 //-----------------------------------------------------------------------------------------------
 #define AUTOAIM_X                0
@@ -500,25 +586,52 @@ void call_enchantment_function()
 #define AUTOAIM_TARGET           3
 #define AUTOAIM_CRUNCH           4
 #define AUTOAIM_CRUNCH_BALLISTIC 5
+#define AUTOAIM_MIN_CONE         8192   // The cone of an aimed shot without dexterity
+#define AUTOAIM_PLAYER_ERROR     20.0f  // Degrees that a player without dexterity may miss by, to each side
 float autoaim_velocity_xyz[3];
 unsigned short autoaim_target;
+
+//-----------------------------------------------------------------------------------------------
+static unsigned char autoaim_by_player(unsigned char team, unsigned char dexterity, unsigned short cone)
+{
+    // <ZZ> Returns TRUE if the shot that's being aimed is a player's...  The script that aims is the
+    //      character's (bow, gonne), its vehicle's, or a spell particle's...
+    unsigned short shooter;
+    unsigned short rider;
+
+
+    if(current_object_data >= main_character_data[0] && current_object_data <= main_character_data[MAX_CHARACTER-1])
+    {
+        shooter = (unsigned short) ((current_object_data - main_character_data[0]) / CHARACTER_SIZE);
+        rider = *((unsigned short*) (current_object_data+106));
+        if(rider < MAX_CHARACTER) shooter = rider;
+    }
+    else
+    {
+        shooter = *((unsigned short*) (current_object_data+76));
+    }
+    if(!character_is_player(shooter)) return FALSE;
+
+
+    // Tripe is thrown for a neutral team (ITRIPE.SRC), and the magic missiles are spread over a wide
+    // cone on purpose (PMISSILE.SRC)...  Those aren't aimed shots.
+    if(team != main_character_data[shooter][78]) return FALSE;
+    return (dexterity > 0 || cone <= AUTOAIM_MIN_CONE);
+}
+
+//-----------------------------------------------------------------------------------------------
 void autoaim_helper(float speed_xy, float speed_z, unsigned short spin, unsigned char team, unsigned char dexterity, unsigned short cone, unsigned char height, unsigned char function)
 {
     unsigned short i;
+    unsigned short random_value;
     unsigned short random_angle;
-    unsigned short left_angle;
-    unsigned short right_angle;
     float* character_xyz;
     float* target_xyz;
     float* target_vel_xyz;
     float distance_xyz[3];
     float random_velocity_xyz[3];
     float precise_velocity_xyz[3];
-    float left_normal_xy[2];
-    float right_normal_xy[2];
     float float_angle;
-    float left_dot;
-    float right_dot;
     float percent;
     float inverse;
     float best_distance;
@@ -536,6 +649,7 @@ void autoaim_helper(float speed_xy, float speed_z, unsigned short spin, unsigned
 
     // First find the random velocity...  Do that by picking a random angle within the cone...
     i = random_number;  i = i<<8;  i = i | random_number;
+    random_value = i;
     if(cone > 0)
     {
         random_angle = i % cone;
@@ -576,66 +690,8 @@ void autoaim_helper(float speed_xy, float speed_z, unsigned short spin, unsigned
     else
     {
         // Find the best target within the cone of attack...
-        best_distance = 99999999.0f;
         character_xyz = (float*) current_object_data;
-
-
-        // Define the cone as two planes passing through our start location...  Each
-        // plane has a different x,y normal...  Target is within' cone if dot product
-        // is positive for each plane...  More like a wedge than a cone...
-        left_angle = spin - (cone>>1);
-        float_angle = left_angle * 0.0000958737992429f;
-        left_normal_xy[X] = -((float) sin(float_angle));
-        left_normal_xy[Y] = ((float) cos(float_angle));
-
-        right_angle = spin + (cone>>1);
-        float_angle = right_angle * 0.0000958737992429f;
-        right_normal_xy[X] = ((float) sin(float_angle));
-        right_normal_xy[Y] = -((float) cos(float_angle));
-
-
-
-        // Now go through all characters in the room, looking for a target...
-        repeat(i, MAX_CHARACTER)
-        {
-            if(main_character_on[i])
-            {
-                target_data = main_character_data[i];
-                if(target_data[78] != team && target_data[65] != ACTION_RIDE && (target_data[65] < ACTION_KNOCK_OUT_BEGIN || target_data[65] > ACTION_KNOCK_OUT_END || team != TEAM_GOOD) && !((*((unsigned short*) (target_data+60))) & CHAR_NO_COLLISION))
-                {
-                    // Looks like a valid character, but is it closer than our best one?
-                    target_xyz = (float*) target_data;
-                    distance_xyz[X] = target_xyz[X] - character_xyz[X];
-                    distance_xyz[Y] = target_xyz[Y] - character_xyz[Y];
-                    distance_xyz[Z] = target_xyz[Z] - character_xyz[Z];
-                    distance = distance_xyz[X]*distance_xyz[X] + distance_xyz[Y]*distance_xyz[Y] + (distance_xyz[Z]*distance_xyz[Z]*0.2f);  // Actually distance squared, but that should be good enough for what we're doin'...
-                    if(target_data[78] == TEAM_NEUTRAL)
-                    {
-                        // Neutral targets are not as important as enemies...
-                        distance+=4.0f;
-                        distance*=4.0f;
-                    }
-                    if((target_xyz[Z]+target_data[175]) < room_water_level && character_xyz[Z] > room_water_level)
-                    {
-                        // Targets below water are not important if character is above water...
-                        distance = best_distance+1.0f;
-                    }
-                    if(distance < best_distance)
-                    {
-                        // It's pretty darn close, but is it within our cone?
-                        left_dot = distance_xyz[X]*left_normal_xy[X] + distance_xyz[Y]*left_normal_xy[Y];
-                        right_dot = distance_xyz[X]*right_normal_xy[X] + distance_xyz[Y]*right_normal_xy[Y];
-                        if(left_dot > 0.0f && right_dot > 0.0f)
-                        {
-                            // It is...  In fact, it's our best so far...
-                            autoaim_target = i;
-                            best_distance = distance;
-                        }
-                    }
-                }
-            }
-        }
-
+        autoaim_target = autoaim_find_target(character_xyz, spin, team, cone, &best_distance);
 
 
         precise_velocity_xyz[Z] = random_velocity_xyz[Z];
@@ -751,6 +807,23 @@ void autoaim_helper(float speed_xy, float speed_z, unsigned short spin, unsigned
     }
     percent = dexterity / 50.0f;
     inverse = 1.0f-percent;
+    if(autoaim_by_player(team, dexterity, cone))
+    {
+        // Players' shots go exactly at the target, turned by up to 20 degrees to either side (all
+        // angles are as likely)...  Every point of dexterity takes 0.4 degrees off that.
+        if(dexterity == 0)
+        {
+            // No target...  Straight ahead...
+            float_angle = spin * 0.0000958737992429f;
+            precise_velocity_xyz[X] = ((float) cos(float_angle)) * speed_xy;
+            precise_velocity_xyz[Y] = ((float) sin(float_angle)) * speed_xy;
+        }
+        float_angle = (random_value / 32767.5f - 1.0f) * AUTOAIM_PLAYER_ERROR * inverse * 0.01745329f;
+        autoaim_velocity_xyz[X] = precise_velocity_xyz[X]*((float) cos(float_angle)) - precise_velocity_xyz[Y]*((float) sin(float_angle));
+        autoaim_velocity_xyz[Y] = precise_velocity_xyz[X]*((float) sin(float_angle)) + precise_velocity_xyz[Y]*((float) cos(float_angle));
+        autoaim_velocity_xyz[Z] = precise_velocity_xyz[Z];
+        return;
+    }
     autoaim_velocity_xyz[X] = (random_velocity_xyz[X]*inverse) + (precise_velocity_xyz[X]*percent);
     autoaim_velocity_xyz[Y] = (random_velocity_xyz[Y]*inverse) + (precise_velocity_xyz[Y]*percent);
     autoaim_velocity_xyz[Z] = precise_velocity_xyz[Z];

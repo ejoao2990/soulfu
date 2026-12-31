@@ -272,6 +272,7 @@ if(map_room_data[map_current_room][13] & MAP_ROOM_FLAG_OUTSIDE) {
         particle_draw_above_water();
       }
       character_draw_all(FALSE, TRUE);
+      display_aim_markers();
 
 
 
@@ -365,6 +366,34 @@ if(map_room_data[map_current_room][13] & MAP_ROOM_FLAG_OUTSIDE) {
     // Handle funky enchantment targeting clicks...
     enchant_cursor_update();
     winshare_frame_end();
+
+
+
+    // Show the game's version in the main and network menus, in the corner of the screen...
+    // (Not in WMAIN.SRC, which has to stay as it is, see Manual.htm)
+    if(!play_game_active)
+    {
+      static char* menu_name[3] = {"WMAIN", "WNETGAME", "WSPLASH"};
+      unsigned char* menu;
+      unsigned char menu_open[3] = {FALSE, FALSE, FALSE};
+      repeat(j, 3)
+      {
+        menu = sdf_find_filetype(menu_name[j], SDF_FILE_IS_RUN);
+        if(menu == NULL) continue;
+        menu = (unsigned char*) sdf_index_get_data(menu);
+        repeat(i, main_used_window_count)
+        {
+          if(main_window_script_start[main_window_order[i]] == menu) menu_open[j] = TRUE;
+        }
+      }
+      // The title screen (WSPLASH) is drawn over the main menu, and has to stay as it is too...
+      if((menu_open[0] || menu_open[1]) && !menu_open[2])
+      {
+        display_color(white);
+        display_pick_texture(texture_ascii);
+        display_string((unsigned char*) GAME_VERSION, virtual_x - 8.0f*strlen(GAME_VERSION) - 6.0f, virtual_y - 14.0f, 8.0f);
+      }
+    }
 
 
 

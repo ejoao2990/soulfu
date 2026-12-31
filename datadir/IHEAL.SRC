@@ -20,9 +20,10 @@ int Effect(int self)
       self.defedge = old_defedge
     else
       if(!(self.oflags & OTHER_FLAG_NO_HEARTS))
-        if(self.hits < (self.hitsmax-self.hitstap))
+        if(self.hits < self.hitsmax)
           ExperienceFunction(self.owner, EXPERIENCE_VIRTUE_COMPASSION, 5, FALSE)
-        RestoreCharacterHits(self, (self.hitsmax+1)>>1, 0)
+        // Also heals 1 point of wounds...
+        RestoreCharacterHits(self, (self.hitsmax+1)>>1, 1)
         if(self.pstimer > 30)
           self.pstimer = 30
         ExperienceFunction(FindIndex(self), EXPERIENCE_VIRTUE_COURAGE, -20, FALSE)

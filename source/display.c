@@ -2427,6 +2427,157 @@ static unsigned char display_camera_follows(int player, unsigned char others_too
 }
 
 //-----------------------------------------------------------------------------------------------
+// Items that shoot at the target autoaim_helper finds (see IBOW.SRC, IGONNE.SRC and PDELAY.SRC)
+#define ITEM_QUIVER_10              10
+#define ITEM_QUIVER_1               19
+#define ITEM_AMMO_10                20
+#define ITEM_AMMO_1                 29
+#define ITEM_GONNE                  8
+#define ITEM_BOW                    56      // Four variants of each bow
+#define ITEM_LONG_BOW               60
+#define ITEM_SPELL_MISSILE          232
+#define ITEM_SPELL_POISON_CLOUD     233
+#define ITEM_SPELL_LIGHTNING_BOLT   239
+#define ITEM_SPELL_FIREBALL         244
+#define ITEM_SPELL_ICEBALL          245
+
+//-----------------------------------------------------------------------------------------------
+static unsigned char display_aim_has_ammo(unsigned char* character_data, unsigned char first, unsigned char last)
+{
+    // <ZZ> Returns TRUE if a character has one of the items from first to last...
+    int i;
+    for(i = 224; i < 246; i++)
+    {
+        // 240 and 241 are colors...
+        if(i != 240 && i != 241 && character_data[i] >= first && character_data[i] <= last) return TRUE;
+    }
+    return FALSE;
+}
+
+//-----------------------------------------------------------------------------------------------
+static unsigned short display_aim_target(unsigned char* character_data, unsigned char slot)
+{
+    // <ZZ> Returns the enemy that a character would shoot at with the item in an equipment slot
+    //      (0-3: left, right, special 1 and 2), or MAX_CHARACTER.
+    float from_xyz[3];
+    float distance;
+    unsigned char item;
+    unsigned char dexterity;
+    unsigned char* target_data;
+    unsigned short target;
+
+
+    from_xyz[X] = ((float*) character_data)[X];
+    from_xyz[Y] = ((float*) character_data)[Y];
+    from_xyz[Z] = ((float*) character_data)[Z];
+    item = character_data[242+slot];
+    if((item & 252) == ITEM_BOW || (item & 252) == ITEM_LONG_BOW)
+    {
+        if(slot != 0 || !display_aim_has_ammo(character_data, ITEM_QUIVER_10, ITEM_QUIVER_1)) return MAX_CHARACTER;
+    }
+    else if(item == ITEM_GONNE)
+    {
+        if(slot != 1 || !display_aim_has_ammo(character_data, ITEM_AMMO_10, ITEM_AMMO_1)) return MAX_CHARACTER;
+    }
+    else if(item == ITEM_SPELL_MISSILE || item == ITEM_SPELL_POISON_CLOUD || item == ITEM_SPELL_LIGHTNING_BOLT
+        || item == ITEM_SPELL_FIREBALL || item == ITEM_SPELL_ICEBALL)
+    {
+        // Spells start in front of the character, where PDELAY.SRC puts them...
+        from_xyz[X] += (*((float*) (character_data+120)))*2.0f;
+        from_xyz[Y] += (*((float*) (character_data+124)))*2.0f;
+        from_xyz[Z] += character_data[175]*0.5f;
+    }
+    else
+    {
+        return MAX_CHARACTER;
+    }
+
+
+    // Without dexterity shots aren't aimed at all...
+    dexterity = (character_data[87] > 50) ? 50 : character_data[87];
+    if(dexterity == 0) return MAX_CHARACTER;
+    target = autoaim_find_target(from_xyz, *((unsigned short*) (character_data+56)), character_data[78], 8192 + (164*dexterity), &distance);
+    if(target >= MAX_CHARACTER) return MAX_CHARACTER;
+
+
+    // Only mark enemies, and don't give away the ones who hide:  the ones we can hardly see,
+    // and mimics, which can be stood on until they're found out...
+    target_data = main_character_data[target];
+    if(target_data[78] == TEAM_NEUTRAL || target_data[82] == 0 || target_data[79] < 128) return MAX_CHARACTER;
+    if((*((unsigned short*) (target_data+60))) & CHAR_PLATFORM_ON) return MAX_CHARACTER;
+    return target;
+}
+
+//-----------------------------------------------------------------------------------------------
+static void display_aim_arrow(unsigned char* color, float* tip_xyz, float width, float height)
+{
+    // <ZZ> Draws an arrow that points down at tip_xyz and faces the camera...
+    display_color(color);
+    display_start_fan();
+        display_vertex_xyz(tip_xyz[X], tip_xyz[Y], tip_xyz[Z]);
+        display_vertex_xyz(tip_xyz[X]-camera_side_xyz[X]*width, tip_xyz[Y]-camera_side_xyz[Y]*width, tip_xyz[Z]+height);
+        display_vertex_xyz(tip_xyz[X]+camera_side_xyz[X]*width, tip_xyz[Y]+camera_side_xyz[Y]*width, tip_xyz[Z]+height);
+    display_end();
+}
+
+//-----------------------------------------------------------------------------------------------
+void display_aim_markers(void)
+{
+    // <ZZ> Draws an arrow over the enemies that the players at this computer would hit if they
+    //      used their bow, gonne or spell now.  Works on the clients of a network game too.
+    static unsigned char fill_color[3] = {255, 64, 32};
+    static unsigned char edge_color[3] = {255, 255, 255};
+    unsigned char marked[MAX_CHARACTER];
+    unsigned char* character_data;
+    unsigned char* target_data;
+    unsigned short character;
+    unsigned short target;
+    unsigned char slot;
+    float tip_xyz[3];
+    int i;
+
+
+    memset(marked, FALSE, sizeof(marked));
+    display_texture_off();
+    display_blend_off();
+    display_cull_off();
+    repeat(i, MAX_LOCAL_PLAYER)
+    {
+        character = local_player_character[i];
+        if(!display_camera_follows(i, FALSE) || character >= MAX_CHARACTER || !main_character_on[character]) continue;
+        character_data = main_character_data[character];
+        if(character_data[82] == 0 || character_data[65] == ACTION_RIDE
+            || (character_data[65] >= ACTION_KNOCK_OUT_BEGIN && character_data[65] <= ACTION_KNOCK_OUT_END)) continue;
+
+
+        repeat(slot, 4)
+        {
+            target = display_aim_target(character_data, slot);
+            if(target >= MAX_CHARACTER || marked[target]) continue;
+            marked[target] = TRUE;
+
+
+            // The arrow bobs up and down above the target's head...
+            target_data = main_character_data[target];
+            tip_xyz[X] = ((float*) target_data)[X];
+            tip_xyz[Y] = ((float*) target_data)[Y];
+            tip_xyz[Z] = ((float*) target_data)[Z] + target_data[175] + 1.0f + 0.25f*sine_table[(main_game_frame&63)<<6];
+            display_aim_arrow(edge_color, tip_xyz, 0.9f, 1.5f);
+
+
+            // The colored part is a bit smaller and closer to the camera...
+            tip_xyz[X] += (camera_xyz[X]-tip_xyz[X])*0.01f;
+            tip_xyz[Y] += (camera_xyz[Y]-tip_xyz[Y])*0.01f;
+            tip_xyz[Z] += (camera_xyz[Z]-tip_xyz[Z])*0.01f + 0.3f;
+            display_aim_arrow(fill_color, tip_xyz, 0.6f, 1.0f);
+        }
+    }
+    display_cull_on();
+    display_blend_trans();
+    display_texture_on();
+}
+
+//-----------------------------------------------------------------------------------------------
 void display_camera_position(unsigned short times_to_slog, float frames, float slog_weight, float slog_z_weight)
 {
     // <ZZ> This function generates the camera's xyz position, based on its rotation...

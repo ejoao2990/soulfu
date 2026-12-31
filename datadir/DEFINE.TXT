@@ -934,7 +934,7 @@
 #proper virhono    B   91   // char
 #proper virfait    B   92   // char
 #proper vircour    B   93   // char
-// Byte at 94 is unused
+// Byte at 94 is wdtimer, at the end of this list
 // Byte at 95 is unused
 #proper oflags     B   96   // char (Other flags)
 #proper defedge    B   97   // char (The character's defense ratings)
@@ -1164,6 +1164,7 @@
 #proper eqhelm     B  246  // Armor slot 0 (sent if CHAR_FULL_NETWORK)
 #proper eqbody     B  247  // Armor slot 1 (sent if CHAR_FULL_NETWORK)
 #proper eqlegs     B  248  // Armor slot 2 (sent if CHAR_FULL_NETWORK)
+#proper wdtimer    B   94   // char (Wound timer...  Seconds until a player recovers a wound...  Set to 0 to start over)
 // Byte at 249 is used for room object number - for remembering which have been defeated...  Used in CRANDOM by number...  Used in PTRAP by number...
 // Byte at 250 is used as the remote index number (the character number as it is on the remote's computer that is running this character)
 // Byte at 251 is used for the network script index (see NETLIST.DAT)

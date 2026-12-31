@@ -978,6 +978,74 @@ void char_floor_point(float* position_xyz)
 }
 
 //-----------------------------------------------------------------------------------------------
+unsigned char character_is_player(unsigned short character)
+{
+    // <ZZ> Returns TRUE if a character belongs to one of the players, here or (on the host of a
+    //      network game) at another computer...
+    unsigned short i;
+    if(character >= MAX_CHARACTER || !main_character_on[character]) return FALSE;
+    repeat(i, MAX_LOCAL_PLAYER)
+    {
+        if(player_device_type[i] != PLAYER_DEVICE_NONE && local_player_character[i] == character) return TRUE;
+    }
+    return FALSE;
+}
+
+//-----------------------------------------------------------------------------------------------
+static unsigned char character_rests(unsigned short character)
+{
+    // <ZZ> Returns TRUE if a player's character is just standing there (or sitting on a mount)
+    //      and isn't told to go anywhere.  Players don't get hungry then.
+    unsigned char* character_data;
+    float x, y;
+    if(!character_is_player(character)) return FALSE;
+    character_data = main_character_data[character];
+    if(character_data[65] != ACTION_STAND && character_data[65] != ACTION_RIDE) return FALSE;
+    x = ((float*) character_data)[3] - ((float*) character_data)[X];
+    y = ((float*) character_data)[4] - ((float*) character_data)[Y];
+    return ((x*x + y*y) <= 1.0f);       // Same distance as for starting to walk
+}
+
+//-----------------------------------------------------------------------------------------------
+#define WOUND_RECOVER_SECONDS 120   // How long a player has to go without attacking
+static void character_recover_wounds(unsigned short character)
+{
+    // <ZZ> Players recover 1 point of wounds (hits tap) for every 2 minutes since their last
+    //      attack with a weapon, a spell or a shot.  Called for every character in every update.
+    //      The seconds left are in byte 94 (self.wdtimer), where 0 means to start over.
+    unsigned char* character_data;
+    unsigned char action;
+
+
+    // Only for the players' characters...
+    if(!character_is_player(character)) return;
+    character_data = main_character_data[character];
+
+
+    action = character_data[65];
+    if(character_data[81] == 0 || character_data[82] == 0 || character_data[94] == 0 || character_data[94] > WOUND_RECOVER_SECONDS
+        || (action >= ACTION_BASH_LEFT && action <= ACTION_SLASH_RIGHT) || action == ACTION_MAGIC
+        || (action >= ACTION_FIRE_BEGIN && action <= ACTION_FIRE))
+    {
+        // Not wounded, or attacking...  (The ACTION_FIRE ones are the bow and the gonne)
+        character_data[94] = WOUND_RECOVER_SECONDS;
+        return;
+    }
+
+
+    // An update is 16 ms, so 125 of them are 2 seconds...
+    if((main_game_frame*2)%125 < 2)
+    {
+        character_data[94]--;
+        if(character_data[94] == 0)
+        {
+            character_data[81]--;
+            character_data[94] = WOUND_RECOVER_SECONDS;
+        }
+    }
+}
+
+//-----------------------------------------------------------------------------------------------
 void character_update_all()
 {
     // <ZZ> This function moves the characters around and stuff.
@@ -2235,6 +2303,10 @@ void character_update_all()
             }
 
 
+            // Players recover from their wounds...
+            character_recover_wounds(i);
+
+
             // No collision timer
             if(*((unsigned short*) (character_data+166)) > 0)
             {
@@ -2243,7 +2315,8 @@ void character_update_all()
 
 
             // Food timer (food of 0 means don't bother with hunger for this character...)
-            if(*((unsigned short*) (character_data+180)) > 0)
+            // It waits while a player stands still...
+            if(*((unsigned short*) (character_data+180)) > 0 && !character_rests(i))
             {
                 (*((unsigned short*) (character_data+180)))--;
 

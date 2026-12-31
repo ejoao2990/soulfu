@@ -12,5 +12,6 @@ void character_draw_all(unsigned char after_water, unsigned char draw_only_doors
 void character_bone_frame_all();
 void character_local_player_control(void);
 void character_refresh_items_all();
+unsigned char character_is_player(unsigned short character);
 
 #endif

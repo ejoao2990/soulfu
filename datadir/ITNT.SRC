@@ -17,6 +17,7 @@ int Event()
       if(delay < 5)
         delay = 5
       self.rltimer = 10
+      self.wdtimer = 0   // This is an attack
       self.action = ACTION_SPECIAL_2
       self.daction = ACTION_STAND
       if(self.flags & CHAR_ON_GROUND)

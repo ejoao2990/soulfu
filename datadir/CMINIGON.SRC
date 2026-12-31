@@ -31,6 +31,7 @@ int ButtonEvent()
             x = self.x + (3.0*self.frontx)
             y = self.y + (3.0*self.fronty)
             z = self.z + 2.2
+            rider.wdtimer = 0   // This is an attack
             AutoAim(10.0, 0.0, self.spin, rider.team, rider.dex, 8192, AUTOAIM_CRUNCH)
             vx = AutoAim(0.0, 0.0, 0, 0, 0, 0, AUTOAIM_X)*0.1
             vy = AutoAim(0.0, 0.0, 0, 0, 0, 0, AUTOAIM_Y)*0.1
