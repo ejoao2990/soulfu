@@ -1,0 +1,178 @@
+# The Brazilian Portuguese translation of BKMAGIC1.DAT (language/books/ENGLISH/MAGIC1.txt).
+# See language/README.md for the format.
+=== page 1
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏  ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁  ▕
+▏  Catálogo de Magias   ▕
+▏       Volume I        ▕
+▏  ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔  ▕
+▏   Por Grizzlefritz    ▕
+▏           o           ▕
+▏       Poderoso        ▕
+▏                       ▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+=== page 2
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐┌▔▔▔▔▔▔▔┐
+▏Queimar       ▕▏ 1 Mana▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘└▁▁▁▁▁▁▁┘
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+▏Queimar é uma magia    ▕
+▏ofensiva de curto      ▕
+▏alcance. Ela cria uma  ▕
+▏rajada de chamas bem na▕
+▏frente de quem a lança ▕
+▏e causa de 4 a 8 pontos▕
+▏de dano de Fogo.       ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+=== page 3
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐┌▔▔▔▔▔▔▔┐
+▏Clarão        ▕▏ 2 Mana▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘└▁▁▁▁▁▁▁┘
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+▏Muito usado pelos      ▕
+▏Magos, o Clarão é uma  ▕
+▏magia simples de longo ▕
+▏alcance, que lança um  ▕
+▏rastro de fogo em      ▕
+▏direção ao alvo. Se    ▕
+▏acertar, causa de 4 a 8▕
+▏pontos de dano de Fogo.▕
+▏                       ▕
+▏                       ▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+=== page 4
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐┌▔▔▔▔▔▔▔┐
+▏Labareda      ▕▏ 3 Mana▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘└▁▁▁▁▁▁▁┘
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+▏A Labareda sai dos     ▕
+▏dedos do Mago em um    ▕
+▏raio estreito e queima ▕
+▏o alvo, com 8 a 12     ▕
+▏pontos de dano de Fogo.▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+=== page 5
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐┌▔▔▔▔▔▔▔┐
+▏Bola de Fogo  ▕▏ 5 Mana▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘└▁▁▁▁▁▁▁┘
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+▏Versão adulta do       ▕
+▏Clarão: o Mago atira no▕
+▏alvo uma pequena esfera▕
+▏de chamas. A explosão  ▕
+▏causa de 8 a 12 pontos ▕
+▏de dano de Fogo e de 2 ▕
+▏a 4 de Feridas em toda ▕
+▏criatura ao redor.     ▕
+▏                       ▕
+▏                       ▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+=== page 6
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐┌▔▔▔▔▔▔▔┐
+▏Levitar       ▕▏ 2 Mana▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘└▁▁▁▁▁▁▁┘
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+▏Levitar é ótimo para o ▕
+▏Mago cansado de andar  ▕
+▏para lá e para cá, pois▕
+▏ele flutua com calma de▕
+▏um lugar a outro.      ▕
+▏Também serve para tirar▕
+▏um amigo de um poço    ▕
+▏fundo ou para jogar um ▕
+▏monstro dentro dele.   ▕
+▏                       ▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+=== page 7
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐┌▔▔▔▔▔▔▔┐
+▏Invisível     ▕▏ 5 Mana▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘└▁▁▁▁▁▁▁┘
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+▏Invisível cria um manto▕
+▏que oculta o alvo que o▕
+▏Mago quiser encantar.  ▕
+▏Mas a ilusão está longe▕
+▏de ser perfeita, pois  ▕
+▏muitos monstros têm o  ▕
+▏olfato e a audição bem ▕
+▏desenvolvidos.         ▕
+▏                       ▕
+▏                       ▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+=== page 8
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐┌▔▔▔▔▔▔▔┐
+▏Revelar       ▕▏ 1 Mana▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘└▁▁▁▁▁▁▁┘
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+▏Revelar é uma          ▕
+▏contramagia simples,   ▕
+▏que tira o encanto     ▕
+▏Invisível das          ▕
+▏criaturas, itens e     ▕
+▏armadilhas próximos.   ▕
+▏Nem um Invisível       ▕
+▏Acelerado resiste a    ▕
+▏ela.                   ▕
+▏                       ▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+=== page 9
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐┌▔▔▔▔▔▔▔┐
+▏Destrancar    ▕▏ 2 Mana▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘└▁▁▁▁▁▁▁┘
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+▏Uma magia muito útil.  ▕
+▏Com Destrancar, o Mago ▕
+▏abre quase todo tipo de▕
+▏Porta ou Baú com pouco ▕
+▏esforço e pouco perigo ▕
+▏para si.               ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+=== page 10
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐┌▔▔▔▔▔▔▔┐
+▏Identificar   ▕▏ 2 Mana▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘└▁▁▁▁▁▁▁┘
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+▏Identificar dá ao Mago,▕
+▏sempre curioso, uma    ▕
+▏ideia das forças e     ▕
+▏fraquezas de um        ▕
+▏monstro. Também revela ▕
+▏informações sobre armas▕
+▏e itens.               ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+=== page 11
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐┌▔▔▔▔▔▔▔┐
+▏Remendar      ▕▏ 2 Mana▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘└▁▁▁▁▁▁▁┘
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+▏Remendar costura tão   ▕
+▏bem os ferimentos leves▕
+▏que nem parece que     ▕
+▏houve corte, arranhão  ▕
+▏ou queimadura. Mas, se ▕
+▏o encanto acabar, o    ▕
+▏ferimento reaparece, e ▕
+▏quase sempre dói       ▕
+▏bastante.              ▕
+▏                       ▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘

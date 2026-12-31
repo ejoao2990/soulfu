@@ -1,0 +1,175 @@
+# The Brazilian Portuguese translation of BKROGUE.DAT (language/books/ENGLISH/ROGUE.txt).
+# Keep every text in its place and the * and # of the messages; see the
+# English file for the layout.
+=== page 1
+
+
+
+
+
+
+ ┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+ ▏   O Livro do Rogue  ▕
+ └▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+
+
+
+
+
+
+=== page 2
+▔Dados▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+Vida:
+FOR:  0      INT:  0
+DES:  0      NIV:  0
+
+▔Equipamento▔▔▔▔▔▔▔▔▔▔▔▔▔
+
+
+
+
+▔Mensagens▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+
+
+
+
+=== page 3
+
+
+
+  ┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+  ▏Teclado num.: andar▕
+  ▏U (+ tecl.): abrir,▕
+  ▏  fechar, procurar,▕
+  ▏  pegar, usar      ▕
+  ▏D (+ tecl.): cavar ▕
+  ▏  com a picareta   ▕
+  ▏Espaço: começar    ▕
+  └▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+
+
+
+=== page 4
+
+  Lucro do Mês
+  ▔▔▔▔▔▔▔▔▔▔▔▔
+
+                    ┌▔┐
+                ┌▔┐ ▏ ▕
+ L  ┌▔┐         ▏ ▕ ▏ ▕
+ u  ▏ ▕     ┌▔┐ ▏ ▕ ▏ ▕
+ c  ▏ ▕     ▏ ▕ ▏ ▕ ▏ ▕
+ r  ▏ ▕ ┌▔┐ ▏ ▕ ▏ ▕ ▏ ▕
+ o  ▏ ▕ ▏ ▕ ▏ ▕ ▏ ▕ ▏ ▕
+    ▏ ▕ ▏ ▕ ▏ ▕ ▏ ▕ ▏ ▕
+    ▏ ▕ ▏ ▕ ▏ ▕ ▏ ▕ ▏ ▕
+─────────────────────────
+    Jan Fev Mar Abr Mai
+=== page 5
+
+
+
+  ┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+  ▏Teclado num.: andar▕
+  ▏U (+ tecl.): abrir,▕
+  ▏  fechar, procurar,▕
+  ▏  pegar, usar      ▕
+  ▏D (+ tecl.): cavar ▕
+  ▏  com a picareta   ▕
+  ▏Espaço: começar    ▕
+  └▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+
+
+
+=== page 6
+#########################
+###.#####.###############
+###.#####.###############
+##..........S..##########
+###.###.....###.#########
+#....⢋......###.#########
+###.###.....###.#########
+###.###.....###.#########
+###⢋#####.###....########
+###.#####.###..>.########
+###.#####.###....########
+###..S......S....########
+###.#####.###....########
+###.#####.#####.#########
+#########################
+=== page 7
+@Player⠀⠀⠃⠇⠇⠀⠉⠌⠌⠀⠀⠀⠀-----
+$Gold⠀⠀⠀⠀⠉⠊⠁⠁⠆⠆⠅⠀⠀⠀⠀-----
+SSkulton⠀⠃⠉⠅⠅⠊⠊⠅⠁⠄[⠁-----
+SSkulton⠀⠆⠅⠅⠅⠆⠈⠅⠁⠄⠀⠁-----
+GGoblin⠀⠀⠃⠆⠄⠃⠆⠊⠇⠁⠀M⠃-----
+$Gold⠀⠀⠀⠀⠎⠉⠁⠁⠅⠉⠊⠀⠀⠀⠀-----
+SSkulton⠀⠏⠇⠆⠆⠉⠉⠊⠁⠄[⠁-----
+SSkulton⠀⠏⠇⠆⠆⠉⠉⠊⠁⠄[⠁-----
+.Stalker⠀⠅⠊⠈⠄⠉⠞⠆⠅⠀$⠁-----
+%Blah⠀⠀⠀⠀⠋⠋⠁⠁⠊⠅⠈⠀⠀⠀⠀-----
+.Stalker⠀⠍⠉⠇⠇⠊⠞⠅⠅⠀$⠁-----
+$Gold⠀⠀⠀⠀⠇⠌⠁⠀⠅⠉⠇⠀⠀⠀⠀-----
+$Gold⠀⠀⠀⠀⠇⠊⠁⠀⠊⠆⠅⠀⠀⠀⠀-----
+.Stalker⠀⠇⠉⠆⠆⠉⠞⠇⠅⠀$⠁-----
+$Gold⠀⠀⠀⠀⠂⠂⠁⠁⠅⠈⠅⠀⠀⠀⠀-----
+=== page 8
+▏   Bem-vindo ao Salão  ▕
+▏     da Infelicidade   ▕
+Você subiu de nível!
+Algo caiu...
+Você foi derrotado
+no nível #, com
+# pontos.
+* acerta você: #!
+Você derrotou: *!
+Você causou # de dano!
+* errou!
+Você não acertou: *!
+Você segue soterrado...
+Você cavou e escapou!
+Descansando...
+=== page 9
+A porta está bloqueada...
+Você fecha a porta...
+Você abre a porta...
+Uma porta secreta!
+Você não acha nada...
+Você desce as escadas...
+Você troca de arma...
+Você troca de armadura...
+Você achou # de Ouro...
+Esse mofo viscoso encheu
+bem a sua barriga...
+Esse mofo viscoso estava
+bom, mas não bastou...
+Não há nada para pegar...
+Você arromba a porta!
+=== page 10
+Você abre passagem!
+Você cava a parede...
+Pedra dura demais...
+O andar desaba!
+Você cava o teto
+e causa um desabamento!
+Você cutuca o nariz...
+A fome está chegando...
+Você está faminto...
+Você morre de fome!
+Tocha
+Picareta
+Adaga
+Maça
+Espada
+=== page 11
+Gibão de Couro
+Couro Reforçado
+Cota de Malha
+Armadura de Placas
+# de Ouro
+Goblin
+Caveira
+Porc
+Sombra
+Troll
+Dragão

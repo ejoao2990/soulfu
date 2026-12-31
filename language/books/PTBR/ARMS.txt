@@ -1,0 +1,179 @@
+# The Brazilian Portuguese translation of BKARMS.DAT (language/books/ENGLISH/ARMS.txt).
+# See language/README.md for the format.
+=== page 1
+        ▔▔▔▔▔▔▔▔▔
+       ▔▔▔▔▔▔▔▔▔▔▔
+      ▔▔▔▔▔▔▔▔▔▔▔▔▔
+     ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+    ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+ NAVES E RATOS ESPACIAIS
+▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+
+▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+
+   Armas Convencionais
+▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+=== page 2
+
+
+
+
+
+
+   Um livro da SER, a
+   Sociedade Egopiana
+      de RPGistas
+=== page 3
+Sobre Este Livro
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+    As regras básicas de
+N&R mudaram bastante nas
+oito primeiras edições.
+Agora, na nona edição,
+elas servem para qualquer
+mundo imaginável...  Até
+o nosso!  Este livro traz
+aos jogadores todas as
+armas e armaduras
+modernas necessárias para
+isso.
+=== page 4
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+▏       Tabela 1        ▕
+▏    Preço das Armas    ▕
+├───────────────────────┤
+▏Nome               Ouro▕
+├───────────────────────┤
+▏Tocha................10▕
+▏Marreta..............10▕
+▏Maça Leve............10▕
+▏Maça.................10▕
+▏Foice................10▕
+▏Machadinha...........10▕
+▏Machado Longo........10▕
+▏Machado de Batalha...10▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+=== page 5
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+▏       Tabela 2        ▕
+▏    Dano das Armas     ▕
+├───────────────────────┤
+▏Dano      Tipo   Ferida▕
+├───────────────────────┤
+▏...1D2....Fogo........0▕
+▏...1D2....Impac...1D2-1▕
+▏...1D2....Impac.......1▕
+▏...1D4....Impac.....1D2▕
+▏.1D4+1....Corte...1D2-1▕
+▏.....3....Corte.....1D2▕
+▏.1D2+2....Corte...1D2+1▕
+▏.3D2+1....Corte.....1D4▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+=== page 6
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+▏       Tabela 3        ▕
+▏    Preço das Armas    ▕
+├───────────────────────┤
+▏Nome               Ouro▕
+├───────────────────────┤
+▏Adaga................10▕
+▏Espada Curta.........10▕
+▏Sabre................10▕
+▏Cimitarra............10▕
+▏Espada...............10▕
+▏Lança................10▕
+▏Chicote*.............10▕
+▏Arco e Flecha*.......10▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+=== page 7
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+▏       Tabela 4        ▕
+▏    Dano das Armas     ▕
+├───────────────────────┤
+▏Dano      Tipo   Ferida▕
+├───────────────────────┤
+▏.1D2+1....Corte...1D2-1▕
+▏...1D4....Corte.....1D2▕
+▏.1D4+2....Corte...1D2-1▕
+▏...2D4....Corte.......1▕
+▏.1D4+2....Corte.....1D2▕
+▏...2D2....Corte.....1D2▕
+▏.....1....Corte.....1D2▕
+▏.1D2+1....Corte...1D2-1▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+=== page 8
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+▏       Tabela 5        ▕
+▏  Preço das Armaduras  ▕
+├───────────────────────┤
+▏Nome               Ouro▕
+├───────────────────────┤
+▏Capuz................10▕
+▏Coifa de Malha.......10▕
+▏Elmo.................10▕
+▏Luvas de Couro.......10▕
+▏Manoplas.............10▕
+▏Botas de Couro.......10▕
+▏Sabatons.............10▕
+▏Broquel..............10▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+=== page 9
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+▏       Tabela 6        ▕
+▏      Resistência      ▕
+├───────────────────────┤
+▏Nome         Corte Imp.▕
+├───────────────────────┤
+▏Capuz............1....0▕
+▏Coifa de Malha...2....0▕
+▏Elmo.............2....1▕
+▏Luvas de Couro...1....0▕
+▏Manoplas.........1....1▕
+▏Botas de Couro...1....0▕
+▏Sabatons.........1....1▕
+▏Broquel**........1....0▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+=== page 10
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+▏       Tabela 7        ▕
+▏  Preço das Armaduras  ▕
+├───────────────────────┤
+▏Nome               Ouro▕
+├───────────────────────┤
+▏Escudo Grande........10▕
+▏Escudo Enorme........10▕
+▏Couro................10▕
+▏Couro Reforçado......10▕
+▏Camisa de Malha......10▕
+▏Cota Longa...........10▕
+▏Peitoral.............10▕
+▏Placas...............10▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+=== page 11
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+▏       Tabela 8        ▕
+▏      Resistência      ▕
+├───────────────────────┤
+▏Nome         Corte Imp.▕
+├───────────────────────┤
+▏Escudo Grande**..1....1▕
+▏Escudo Enorme**..2....1▕
+▏Couro............1....0▕
+▏Couro Reforçado..2....0▕
+▏Camisa de Malha..3....0▕
+▏Cota Longa.......4....0▕
+▏Peitoral.........5....1▕
+▏Placas...........6....3▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+=== page 12
+Notas
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+*  - Chicote e Arco e
+     Flecha não recebem o
+     bônus de FOR no
+     dano.
+** - Escudos podem
+     bloquear um ataque
+     por completo.

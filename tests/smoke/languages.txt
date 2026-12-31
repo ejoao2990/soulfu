@@ -11,6 +11,8 @@
 1570 shot menu-german.ppm
 1580 click 181 188         # Polish
 1640 shot menu-polish.ppm
-1650 click 181 92          # back to English
-1710 shot menu-english.ppm
-1720 quit
+1650 click 181 207         # Portuguese
+1710 shot menu-portuguese.ppm
+1720 click 181 92          # back to English
+1780 shot menu-english.ppm
+1790 quit

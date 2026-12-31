@@ -44,8 +44,14 @@ foreach(txt IN LISTS languages)
     endif()
 endforeach()
 run_tool("Writing phrase numbers" "${SLC}" --defines "${LANGDIR}/ENGLISH.txt" -o "${STAGE}/LANGDEFS.tmp")
-file(READ "${STAGE}/LANGDEFS.tmp" langdefs)
-file(APPEND "${STAGE}/DEFINE.TXT" "${langdefs}")
+# Joined with "cmake -E cat", because file(APPEND) writes CRLF line endings on
+# Windows, which ssc doesn't accept.
+execute_process(COMMAND "${CMAKE_COMMAND}" -E cat "${STAGE}/DEFINE.TXT" "${STAGE}/LANGDEFS.tmp"
+    OUTPUT_FILE "${STAGE}/DEFINE.new" RESULT_VARIABLE result)
+if(NOT result EQUAL 0)
+    message(FATAL_ERROR "Adding the phrase numbers to DEFINE.TXT failed")
+endif()
+file(RENAME "${STAGE}/DEFINE.new" "${STAGE}/DEFINE.TXT")
 file(REMOVE "${STAGE}/LANGDEFS.tmp")
 
 # Books (see language/README.md): language/books/ENGLISH/<NAME>.txt becomes

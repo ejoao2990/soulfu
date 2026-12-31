@@ -86,7 +86,7 @@ Friends can join, leave and come back at any time, and get their character back.
 + Network play for up to four players
 + An Android version with touch controls
 + Saved games
-+ Six languages: English, French, German, Italian, Polish and Spanish
++ Seven languages: English, French, German, Italian, Polish, Brazilian Portuguese and Spanish
 + Background music that Aaron wrote, but that was never switched on
 + Smarter helpers, who listen to orders like "follow" and "hold your ground"
 + An arena, a sky, and mana that comes back by itself

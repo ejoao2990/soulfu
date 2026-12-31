@@ -1,0 +1,298 @@
+# The Brazilian Portuguese translation of BKBEAST.DAT (language/books/ENGLISH/BEAST.txt).
+# See language/README.md for the format.
+=== page 1
+┌┐└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘┌┐
+└┘                     └┘
+┐                       ┌
+▕                       ▏
+▕                       ▏
+▕                       ▏
+▕                       ▏
+▕ Bestiário do Bastian  ▏
+▕ ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔  ▏
+▕                       ▏
+▕                       ▏
+▕                       ▏
+┘                       └
+┌┐                     ┌┐
+└┘┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐└┘
+=== page 2
+  A palavra "Monstro" vem
+do G'nômico Antigo "Mun",
+que significa "comer". Um
+monstro, portanto, é algo
+que come (gente). É claro
+que a palavra mudou muito
+com o tempo, e hoje
+inclui todo tipo de fera
+que não só devora um
+homem de uma vez...  Mas
+também as que apenas o
+surram, esmagam e
+aleijam.
+=== page 3
+  O Bestiário é uma lista
+de monstros nesse novo
+sentido, em três partes:
+os Monstros Simples, os
+Monstros Humanoides e,
+por fim, os Monstros
+Mágicos. Um sistema de
+pontos também ajuda o
+aventureiro comum a
+entender o perigo de cada
+tipo de monstro. Dito
+isso, vamos começar.
+=== page 4
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏   Monstros Simples    ▕
+▏   ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔    ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+=== page 5
+
+         Squzzle
+         ▔▔▔▔▔▔▔
+ Squzzle-arbusto:     20
+ Squzzle-pedra:       40
+▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+Um arbusto ou pedra não é
+monstro, a não ser que
+vire quatro garras
+gigantes num tentáculo
+trançado...  Aí é um
+Squzzle: fique onde ele
+não alcança.
+=== page 6
+┌▔▔▔▔┐
+▏⣴  ⣴▕      Mosquito
+▏  ⣴ ▕      ▔▔▔▔▔▔▔▔
+▏⢆⢥ ⢄▕ Mosquito:       1
+▏⢅⢄⢥⣴▕ Mosca Venenosa: 1
+▏⢕⣴⢆⢅▕▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+▏⢥  ⢕▕▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+└▁▁▁▁┘ Os Aventureiros
+chamam de Mosquito um
+inseto do tamanho de um
+Cachorrinho. A Mosca
+Venenosa é parecida, mas
+injeta na presa um
+líquido verde, em vez de
+sugar sangue.
+=== page 7
+
+         Tranch
+         ▔▔▔▔▔▔
+ Tranch:              10
+▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+Os Magos dizem que são
+"Aracnídeos", mas para
+mim são só mais
+insetos...  Aranhas
+venenosas que carregam um
+Goblin ou o comem
+inteiro. Ficam em árvores
+e tetos, à espera da
+presa.
+=== page 8
+
+       Bolha Ácida
+       ▔▔▔▔▔▔▔▔▔▔▔
+ Bolha Ácida:    Incerto
+▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+Várias teorias surgiram
+ao longo dos anos sobre a
+origem das Bolhas Ácidas.
+Uns falam em meleca de
+Troll, outros em cogumelo
+amassado, mas ninguém
+sabe ao certo, e ninguém
+sabe como se livrar
+delas.
+=== page 9
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏  Monstros Humanoides  ▕
+▏  ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔  ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+=== page 10
+
+         Goblin
+         ▔▔▔▔▔▔
+ Goblin:               5
+▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+Sob a superfície do mundo
+vivem muitas feras
+terríveis e assustadoras.
+Por isso os Goblins ficam
+aqui em cima...  Só são
+perigosos em grande
+número, ou quando lutam
+montados em outros
+monstros.
+=== page 11
+                  ┌▔▔▔▔▔┐
+       Porc       ▏⢀⢁⢂⢃ ▕
+       ▔▔▔▔       ▏⢐⢑⢒⢓⢔▕
+ Porc:         10 ▏⢠⢡⢢⢣⢤▕
+ Capitão:      20 ▏⢰⢱⢲⢳⢴▕
+ O'ink Hai:    30 ▏⣀⣁⣂⣃⣄▕
+▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▏⣐⣑⣒⣓⣔▕
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▏⣠⣡⣢⣣⣤▕
+Raros na          ▏⣰⣱⣲⣳ ▕
+superfície, os    └▁▁▁▁▁┘
+Porcs são homens-porco
+bem conhecidos dos A'nões
+da Grande Masmorra. Um
+conselho: não coma um
+deles.
+=== page 12
+
+      Lobis-hamster
+      ▔▔▔▔▔▔▔▔▔▔▔▔▔
+ Lobis-hamster:       20
+ Rato Pavoroso:       40
+▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+Toda criança conhece as
+lendas dos Ratos
+Pavorosos e dos
+Lobis-hamsters. Muitas
+são verdade, e até os
+mais ousados levam um
+ramo de Mata-rato, por
+via das dúvidas.
+=== page 13
+               ┌▔▔▔▔▔▔▔▔┐
+     Troll     ▏  ⢇⢈⢉⢊  ▕
+     ▔▔▔▔▔     ▏ ⢖⢗⢘⢙⢚  ▕
+ do Brejo:  60 ▏ ⢦⢧⢨⢩⢪⢫ ▕
+ da Caverna:90 ▏⢵⢶⢷⢸⢹⢺⢻ ▕
+▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▏⣅⣆⣇⣈⣉⣊⣋⣌▕
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▏⣕⣖⣗⣘⣙⣚⣛⣜▕
+Fogo e luz do  ▏⣥⣦⣧⣨⣩⣪⣫⣬▕
+sol são as     ▏⣵⣶⣷⣸⣹⣺⣻⣼▕
+melhores armas └▁▁▁▁▁▁▁▁┘
+contra um Troll. O fogo
+queima seu poder de cura,
+e o sol petrifica sua
+pele por horas a fio.
+=== page 14
+┌▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔┐
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏   Monstros Mágicos    ▕
+▏   ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔    ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+▏                       ▕
+└▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁┘
+=== page 15
+
+         Mímico
+         ▔▔▔▔▔▔
+ Mímico:           Varia
+▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+Hoje em dia, o Mímico é
+uma ameaça comum e
+constante, pois há cada
+vez mais Bruxos malignos
+à solta. Ele pode ser
+feito de qualquer objeto
+comum, mas estátuas e
+baús são os favoritos.
+=== page 16
+┌▔▔▔▔▔┐   Leão Risonho
+▏  ⢍⢎⢏▕   ▔▔▔▔▔▔▔▔▔▔▔▔
+▏⢛⢜⢝⢞⢟▕ Risonho:       30
+▏ ⢬⢭⢮⢯▕ Baskerville:   50
+▏ ⢼⢽⢾⢿▕ Manchester:    80
+▏     ▕▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+└▁▁▁▁▁┘▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+Que fera estranha é o
+Leão Risonho: todo
+invisível, exceto pelo
+contorno da boca. Caçador
+solitário, ele vaga pela
+terra e consegue
+surpreender até o Elfo
+mais cauteloso.
+=== page 17
+
+        Esqueleto
+        ▔▔▔▔▔▔▔▔▔
+ Esqueleto:      Metade?
+▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+Os Esqueletos são feitos
+quase como os Mímicos, só
+que de osso, em vez de
+madeira, pedra ou aço.
+Dominar os Mortos assim é
+visto como um ato de
+grande maldade, próprio
+dos piores Magos...  Os
+Necromantes.
+=== page 18
+
+         Dragão
+         ▔▔▔▔▔▔
+ Dragão:             Rá!
+▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+Entre os monstros mais
+temidos que se conhece,
+os Dragões são tão
+variados quanto os
+Homens. Os Dragões Alados
+são os donos do céu, e os
+Dragões das Cavernas
+dormem no fundo da terra.
+O tamanho vai de menor
+=== page 19
+que um Cavalo a maior que
+uma Casa. Uns soltam
+fogo, outros sopram gelo,
+outros cospem ácido
+fervente ou tecem magia
+com suas garras afiadas.
+  Mas, seja qual for o
+tipo, o Dragão é um
+monstro no sentido mais
+puro, e sempre terá fome
+de tolos corajosos...
+Para comer.
+
+▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔

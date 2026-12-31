@@ -1,0 +1,272 @@
+# The Brazilian Portuguese translation of BKGUIDE.DAT (language/books/ENGLISH/GUIDE.txt).
+# See language/README.md for the format.
+=== page 1
+
+
+ ⠃⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠅
+      O Guia Oficial
+    de Sobrevivência do
+        Aventureiro
+ ⠃⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠅
+
+
+  Um serviço gratuito da
+   Guilda e Secretaria
+     de Turismo dos
+  Aventureiros de Egópia
+=== page 2
+ Um Mundo de Aventura!
+⠃⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠅
+    A profissão de
+aventureiro cresce como
+poucas hoje em dia:
+centenas de Aventureiros
+formados desbravam Terras
+e Palácios, e centenas de
+novatos chegam todo dia.
+Alguns têm até a ousadia
+de entrar na Grande
+Masmorra, sempre em busca
+de fama, riqueza, ação
+e...  Aventura!
+=== page 3
+    Mas fique avisado...
+Aventura é coisa séria:
+há cada vez mais
+monstros, e as reservas
+de comida ainda minguam
+depois do Longo Inverno.
+Com sorte, este livro vai
+ensinar os truques do
+ofício, aprendidos a
+duras penas, e preparar
+você para os perigos que
+esperam, espiam e
+rondam...  Neste Mundo...
+De Aventura!
+=== page 4
+ Equipamento Básico
+⠃⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠅
+    Todo novato traz sua
+Adaga ou Espada Curta
+favorita, mas muitos
+parecem esquecer a
+própria sobrevivência e
+levam pouca coisa além
+disso. Falta sobretudo
+comida, que é bem
+escassa. Água cai do céu
+à vontade, mas o
+Aventureiro esperto
+precisa achar um jeito de
+encher a barriga.
+=== page 5
+    O primeiro jeito, e o
+mais óbvio, é comprar
+Rações na Loja da Cidade.
+Infelizmente, a falta de
+estoque fez os preços
+subirem de forma
+incrível. Ainda assim,
+todo Aventureiro sábio
+deve comprar ao menos uma
+Ração, para não morrer de
+fome se não achar mais
+nada para comer...  Neste
+Mundo...  De Aventura!
+=== page 6
+    Isso nos leva ao
+segundo método, o mais
+usado para obter comida:
+a caça. Muitos dos
+monstros que assolam
+nossas terras dão carne
+nutritiva ao Aventureiro
+cansado. É claro que o
+costume bárbaro de comer
+outros humanoides deve
+ser evitado a todo custo,
+assim como a carne de
+monstros venenosos, como
+o Tranch.
+=== page 7
+    A carne estraga, mas
+o povo Hubbin criou um
+método esperto para
+Conservar a comida. Além
+de fazer a carne durar
+mais, os Hubbins dizem
+que ele a deixa mais
+nutritiva. Os Magos
+zombam: "Impossível!",
+mas muitos veteranos
+garantem que tudo, e mais
+um pouco, é possível...
+Neste Mundo...  De
+Aventura!
+=== page 8
+    Depois da comida, o
+mais importante são as
+Tochas, que iluminam até
+os caminhos mais escuros
+da Masmorra, e as Chaves
+Mágicas, que abrem Portas
+e Baús trancados antes de
+se desfazer no nada.
+Cuide para que alguém do
+grupo tenha se preparado
+antes de partir...  Para
+este Mundo...  De
+Aventura!
+=== page 9
+ A União Faz a Força
+⠃⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠅
+    É possível trilhar
+sozinho o caminho do
+Aventureiro, mas ele
+costuma acabar rápido e
+com dor para quem tenta.
+Por isso, sugerimos
+formar pequenos grupos,
+para maior proteção. Mas,
+como é preciso dividir a
+comida, evite grupos de
+seis ou mais.
+=== page 10
+    Evite quase sempre,
+na verdade. Grandes
+monstros, que chamamos de
+Chefes, vivem no fundo da
+Masmorra e nos muitos
+Palácios desta terra.
+Vencer um Chefe exige a
+força de vários grupos, e
+essa união é essencial
+para quem quer ficar
+famoso...  Neste Mundo...
+De Aventura!
+=== page 11
+    O grupo também deve
+ser variado, pois cada um
+depende das habilidades
+dos outros. Um Mago, por
+exemplo, pode Prender um
+Troll com magia, enquanto
+Soldados ou outros
+colegas acabam com ele.
+Nas próximas páginas,
+você vai conhecer as
+várias classes de
+Aventureiro e suas
+habilidades.
+=== page 12
+ Soldado
+⠃⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠅
+    Arrá!  Base de muitos
+grupos de sucesso, o
+Soldado é treinado em
+todo tipo de arma e
+consegue vestir até as
+armaduras mais pesadas.
+Com a fama, ele passa a
+Contratar e Comandar quem
+quiser seguir seus passos
+neste Mundo...  De
+Aventura!
+=== page 13
+ Mago
+⠃⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠅
+    Outro item essencial
+de um bom grupo é o velho
+Mago, cuja força está na
+versatilidade. Suas
+magias revelam perigos
+ocultos, Abrem Portas
+trancadas e permitem
+cruzar os terrenos
+intransponíveis deste
+Mundo...  De Aventura!
+=== page 14
+ Curandeira
+⠃⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠅
+    Embora não possa usar
+muitos tipos de arma, a
+Curandeira tem o dom de
+reanimar os colegas, o
+que pode virar uma
+batalha difícil. E, com
+tentativa e erro, ela
+também aprende a misturar
+Poções tão bem quanto
+qualquer Mago deste
+Mundo...  De Aventura!
+=== page 15
+ G'nomo
+⠃⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠅
+    O G'nomo (a pronúncia
+é Gui-nomo) é o perito em
+Armadilhas, e sabe mudar
+muitas delas de lugar em
+favor do grupo. O
+problema é que ele também
+adora mexer com Canhões,
+Gronadas e qualquer outra
+invenção perigosa que
+imaginar neste Mundo...
+De Aventura!
+=== page 16
+ Elfo
+⠃⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠅
+    O Elfo da Floresta
+reforça qualquer grupo
+com a mira precisa do seu
+Arco. Alguns até
+transformam Flechas em
+Flechas Élficas, valiosas
+pela força extra. E o
+mais importante: ele sabe
+Domar e Treinar quase
+todo monstro que encontra
+neste Mundo...  De
+Aventura!
+=== page 17
+ Místico
+⠃⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠅
+    O Místico confia na
+Espada para Aparar e
+Desviar golpes, e veste
+só um Manto simples como
+proteção. Por sorte, ele
+amplia seus dons naturais
+com algumas magias, o que
+faz dele um dos
+Espadachins mais
+respeitados deste
+Mundo...  De Aventura!
+=== page 18
+ Centauro
+⠃⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠅
+    Com seu corpo de
+cavalo, a Centauro pode
+levar os colegas para o
+combate. Mas não faça
+piada sobre o peso dela,
+ou vai levar um belo
+Coice de Ferradura, que
+joga você para fora deste
+Mundo...  De Aventura!
+=== page 19
+ Hubbin
+⠃⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠅
+    O Hubbin, um pouco
+menor que um G'nomo, sabe
+se Esconder em qualquer
+lugar. Ainda bem, já que
+ele tem a mania de "pegar
+emprestado" o ouro do
+bolso dos outros. Mas ele
+tem suas virtudes: sabe
+Conservar Comida e
+Arrombar qualquer
+Fechadura deste Mundo...
+De Aventura!

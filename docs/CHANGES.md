@@ -26,7 +26,7 @@
 + AI has been improved significantly. Your helpers can now fight a bit better against bumpy enemies (like rats or slimes). Apprentices can cast spells in an intelligent manner. Some TALK commands are implemented, e.g. hold your ground, charge, follow, go to the nearest door. The work is in progress, so expect even more changes.
 + Background music has been enabled. It was already there, composed by Aaron.
 + Support for resolutions up to 1920x1080. No stretching, no black stripes.
-+ Translation to six languages: English, French, German, Italian, Spanish and Polish. The language files are UTF-8 with a key per phrase ([language/README.md](../language/README.md)); monster, item and spell names are translated too, and so are the books the game hands out (the guide, the magic catalogue, the bestiary, the arms book and the roguelike minigame). The fonts have the accented letters, capitals included, of all six languages.
++ Translation to seven languages: English, French, German, Italian, Spanish, Polish and Brazilian Portuguese. The language files are UTF-8 with a key per phrase ([language/README.md](../language/README.md)); monster, item and spell names are translated too, and so are the books the game hands out (the guide, the magic catalogue, the bestiary, the arms book and the roguelike minigame). The fonts have the accented letters, capitals included, of all seven languages.
 + Elf has been rebalanced. The initial HP, strength and intelligence have been lowered. Taming, especially mountable monsters, is easier. The bow equipped initially by Elf is magical.
 + Some bug fixing has been done around G'nome Copter. Now it can be built by G'nome at intelligence of 30.
 + Port to SDL2.
