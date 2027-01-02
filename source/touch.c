@@ -61,6 +61,7 @@
 
 #include "soulfu.h"
 #include "touch.h"
+unsigned int display_get_texture(char* filename);  // display.c
 
 #define TOUCH_MAX_FINGER      10
 #define TOUCH_NUM_BUTTON      5
@@ -73,9 +74,10 @@
 #define TOUCH_ZONE_CAMERA     12    // Turning the camera
 #define TOUCH_ZONE_HELD       13    // Was a click, but became a right click
 #define TOUCH_STICK_RADIUS    40.0f // In virtual screen units (the screen is 300 high)
-#define TOUCH_BUTTON_RADIUS   19.0f
-#define TOUCH_ITEMS_RADIUS    13.0f
-#define TOUCH_MENU_RADIUS     10.0f
+#define TOUCH_MAIN_RADIUS     27.0f // Button 1, in the corner
+#define TOUCH_BUTTON_RADIUS   20.0f
+#define TOUCH_ITEMS_RADIUS    17.0f
+#define TOUCH_MENU_RADIUS     16.0f
 #define TOUCH_RIGHT_BUTTON    2     // As in mouse_down (1 is the middle one, which clears text fields)
 #define TOUCH_HOLD_TIME       700   // ms until holding still is a right click
 #define TOUCH_HOLD_MOVE       6.0f  // How still, in virtual units
@@ -313,18 +315,20 @@ static void touch_press_escape(void)
 static void touch_layout(float* stick_x, float* stick_y, float button_xy[TOUCH_NUM_BUTTON][2], float button_radius[TOUCH_NUM_BUTTON])
 {
     // <ZZ> Positions of the stick's resting place and the buttons, in virtual screen units...
-    float cx = virtual_x - 62.0f;
-    float cy = virtual_y - 62.0f;
-    float spread = 34.0f;
+    // Button 1 sits under the thumb, 3, 2 and 4 around it, and the items a bit further up
+    static const float offset[TOUCH_NUM_BUTTON][2] = {
+        {45.0f, 44.0f}, {85.0f, 84.0f}, {101.0f, 42.0f}, {44.0f, 100.0f}, {38.0f, 144.0f} };
+    int i;
 
     *stick_x = 70.0f;
     *stick_y = virtual_y - 70.0f;
-    button_xy[0][X] = cx;          button_xy[0][Y] = cy + spread;
-    button_xy[1][X] = cx + spread; button_xy[1][Y] = cy;
-    button_xy[2][X] = cx - spread; button_xy[2][Y] = cy;
-    button_xy[3][X] = cx;          button_xy[3][Y] = cy - spread;
-    button_xy[4][X] = cx + spread; button_xy[4][Y] = cy - spread - 22.0f;
-    button_radius[0] = button_radius[1] = button_radius[2] = button_radius[3] = TOUCH_BUTTON_RADIUS;
+    repeat(i, TOUCH_NUM_BUTTON)
+    {
+        button_xy[i][X] = virtual_x - offset[i][0];
+        button_xy[i][Y] = virtual_y - offset[i][1];
+        button_radius[i] = TOUCH_BUTTON_RADIUS;
+    }
+    button_radius[0] = TOUCH_MAIN_RADIUS;
     button_radius[4] = TOUCH_ITEMS_RADIUS;
 }
 
@@ -334,7 +338,8 @@ static int touch_button_at(float x, float y)
     // <ZZ> Returns the button under x,y (a little forgiving), or -1...
     float stick_x, stick_y, button_xy[TOUCH_NUM_BUTTON][2], button_radius[TOUCH_NUM_BUTTON];
     float dx, dy, r;
-    int i;
+    float share, best_share = 1.0f;
+    int i, best = -1;
 
     touch_layout(&stick_x, &stick_y, button_xy, button_radius);
     repeat(i, TOUCH_NUM_BUTTON)
@@ -342,9 +347,14 @@ static int touch_button_at(float x, float y)
         dx = x - button_xy[i][X];
         dy = y - button_xy[i][Y];
         r = button_radius[i] * 1.25f;
-        if(dx*dx + dy*dy <= r*r) return i;
+        share = (dx*dx + dy*dy) / (r*r);
+        if(share <= best_share)
+        {
+            best_share = share;
+            best = i;
+        }
     }
-    return -1;
+    return best;
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -903,10 +913,30 @@ static void touch_draw_circle(float cx, float cy, float r, float red, float gree
 }
 
 //-----------------------------------------------------------------------------------------------
+static void touch_draw_image(char* name, float cx, float cy, float r, float alpha)
+{
+    // <ZZ> Draws one of the game's pictures (such as an item icon) centered on cx,cy...
+    unsigned int texture = display_get_texture(name);
+
+    if(!texture) return;
+    display_texture_on();
+    display_pick_texture(texture);
+    gfx_color4f(1.0f, 1.0f, 1.0f, alpha);
+    display_start_fan();
+        gfx_texcoord2f(0.0f, 0.0f);  gfx_vertex2f(cx - r, cy - r);
+        gfx_texcoord2f(1.0f, 0.0f);  gfx_vertex2f(cx + r, cy - r);
+        gfx_texcoord2f(1.0f, 1.0f);  gfx_vertex2f(cx + r, cy + r);
+        gfx_texcoord2f(0.0f, 1.0f);  gfx_vertex2f(cx - r, cy + r);
+    display_end();
+    display_texture_off();
+}
+
+//-----------------------------------------------------------------------------------------------
 void touch_draw(void)
 {
     // <ZZ> Draws the stick and buttons once a finger has touched the screen, while a player
     //      in the game uses the touch joystick, and the menu button for anybody in the game...
+    static char* icons[TOUCH_NUM_BUTTON] = { "=ISWORD", "=ISHIELD", "=IJUMP", "=ITALK", "=IEQUIP" };
     static const char* labels[TOUCH_NUM_BUTTON] = { "1", "2", "3", "4", "5" };
     float stick_x, stick_y, button_xy[TOUCH_NUM_BUTTON][2], button_radius[TOUCH_NUM_BUTTON];
     float knob_x, knob_y, scale, menu_x, menu_y;
@@ -956,28 +986,35 @@ void touch_draw(void)
     {
         // Three bars, like the menu button of most apps...
         touch_menu_position(&menu_x, &menu_y);
-        touch_draw_circle(menu_x, menu_y, TOUCH_MENU_RADIUS, 0.2f, 0.7f, 1.0f, 0.3f);
-        gfx_color4f(1.0f, 1.0f, 1.0f, 0.8f);
+        touch_draw_image("=INONE", menu_x, menu_y, TOUCH_MENU_RADIUS, 1.0f);
+        gfx_color4f(1.0f, 0.92f, 0.59f, 1.0f);
         for(i = -1; i <= 1; i++)
         {
             display_start_fan();
-                gfx_vertex2f(menu_x - 5.0f, menu_y + i*4.0f - 1.0f);
-                gfx_vertex2f(menu_x + 5.0f, menu_y + i*4.0f - 1.0f);
-                gfx_vertex2f(menu_x + 5.0f, menu_y + i*4.0f + 1.0f);
-                gfx_vertex2f(menu_x - 5.0f, menu_y + i*4.0f + 1.0f);
+                gfx_vertex2f(menu_x - 8.0f, menu_y + i*5.5f - 1.5f);
+                gfx_vertex2f(menu_x + 8.0f, menu_y + i*5.5f - 1.5f);
+                gfx_vertex2f(menu_x + 8.0f, menu_y + i*5.5f + 1.5f);
+                gfx_vertex2f(menu_x - 8.0f, menu_y + i*5.5f + 1.5f);
             display_end();
         }
     }
     repeat(i, (buttons ? TOUCH_NUM_BUTTON : 0))
     {
-        touch_draw_circle(button_xy[i][X], button_xy[i][Y], button_radius[i], 0.2f, 0.7f, 1.0f, touch_button_held[i] ? 0.8f : 0.3f);
+        // A held button shrinks a little...
+        scale = button_radius[i] * (touch_button_held[i] ? 0.85f : 1.0f);
+        if(i == 4)
+        {
+            touch_draw_image("=INONE", button_xy[i][X], button_xy[i][Y], scale, 0.9f);
+            scale *= 0.85f;
+        }
+        touch_draw_image(icons[i], button_xy[i][X], button_xy[i][Y], scale, 0.9f);
     }
 
-    // Button numbers, as the Controls window shows bindings (Btn1-Btn5)...
+    // Button numbers while binding, as the Controls window shows them (Btn1-Btn5)...
     display_texture_on();
     display_pick_texture(texture_ascii);
     gfx_color4f(1.0f, 1.0f, 1.0f, 0.8f);
-    repeat(i, (buttons ? TOUCH_NUM_BUTTON : 0))
+    repeat(i, (touch_binding_active() ? TOUCH_NUM_BUTTON : 0))
     {
         scale = (i < 4) ? 10.0f : 8.0f;
         display_font(labels[i][0], button_xy[i][X] - scale*0.5f, button_xy[i][Y] - scale*0.5f, scale);

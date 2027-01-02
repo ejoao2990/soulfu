@@ -21,8 +21,8 @@
 1300 touch 0 down 146 49    # Left: waits for a button, so the buttons show
 1305 touch 0 up 146 49
 1350 shot waiting.ppm
-1360 touch 0 down 471 272   # button 1 again
-1365 touch 0 up 471 272
+1360 touch 0 down 488 256   # button 1 again
+1365 touch 0 up 488 256
 1420 shot bound.ppm
 1430 touch 0 down 268 289   # Save Changes
 1435 touch 0 up 268 289
@@ -30,8 +30,8 @@
 1605 touch 0 up 258 103
 1860 touch 0 down 335 279   # Start Game
 1865 touch 0 up 335 279
-2500 touch 1 down 505 182   # button 5: items
-2510 touch 1 up 505 182
+2500 touch 1 down 495 156   # button 5: items
+2510 touch 1 up 495 156
 2600 shot items.ppm
 2610 touch 0 down 231 238   # hold the second item: uses it
 2720 touch 0 up 231 238

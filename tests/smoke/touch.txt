@@ -14,8 +14,8 @@
 2210 touch 1 down 70 230    # stick: thumb down, then push up
 2215 touch 1 move 70 195
 2330 shot walking.ppm
-2340 touch 2 down 471 272   # button 1 (left hand) while walking
-2350 touch 2 up 471 272
+2340 touch 2 down 488 256   # button 1 (left hand) while walking
+2350 touch 2 up 488 256
 2400 touch 1 up 70 195
 2410 touch 3 down 300 100   # drag the world to turn the camera
 2420 touch 3 move 340 100
