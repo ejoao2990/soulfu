@@ -7,4 +7,7 @@ void touch_note_window(float x, float y, float right, float bottom);    // A win
 void touch_note_input(float x, float y, float w, float h, int active);  // So was a text field
 
 
+void touch_mouse_used(void);               // A real mouse moved or clicked
+unsigned char touch_hides_cursor(void);    // TRUE while the screen is used by touch
+
 #endif

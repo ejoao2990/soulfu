@@ -77,7 +77,7 @@
 #define TOUCH_ITEMS_RADIUS    13.0f
 #define TOUCH_MENU_RADIUS     10.0f
 #define TOUCH_RIGHT_BUTTON    2     // As in mouse_down (1 is the middle one, which clears text fields)
-#define TOUCH_HOLD_TIME       500   // ms until holding still is a right click
+#define TOUCH_HOLD_TIME       700   // ms until holding still is a right click
 #define TOUCH_HOLD_MOVE       6.0f  // How still, in virtual units
 #define TOUCH_TAP_TIME        1500  // ms a text field has to become active after a tap (network games take a while)
 #define TOUCH_MAX_WINDOW      64
@@ -96,13 +96,14 @@ typedef struct
     float x, y;                     // Virtual screen position
     float start_x, start_y;
     Uint32 start_time;
-    unsigned char dragging;         // Moved far enough to turn the camera
+    unsigned char dragging;         // Moved far enough to turn the camera, or to drag
 } TOUCH_FINGER;
 
 static TOUCH_FINGER touch_finger[TOUCH_MAX_FINGER];
 static SDL_Joystick* touch_joystick = NULL;
 static SDL_JoystickID touch_joystick_id = -1;
 static unsigned char touch_seen = FALSE;            // Any finger event so far (shows the overlay)
+static unsigned char touch_last_used = FALSE;       // A finger was used after the mouse (hides the cursor)
 static float touch_stick_x, touch_stick_y;          // Where the stick's base is right now
 static unsigned char touch_button_held[TOUCH_NUM_BUTTON];
 static unsigned char touch_click_pending = FALSE;   // Finger lifted before its click was pressed
@@ -640,6 +641,19 @@ unsigned char touch_pointer_active(void)
 }
 
 //-----------------------------------------------------------------------------------------------
+void touch_mouse_used(void)
+{
+    // <ZZ> A real mouse was used, so its cursor shows again...
+    touch_last_used = FALSE;
+}
+
+//-----------------------------------------------------------------------------------------------
+unsigned char touch_hides_cursor(void)
+{
+    return touch_last_used;
+}
+
+//-----------------------------------------------------------------------------------------------
 void touch_frame(void)
 {
     // <ZZ> Called once per drawn frame, before the events.  A finger that just went down
@@ -710,7 +724,7 @@ void touch_frame(void)
         }
     }
     else if(finger && finger->zone == TOUCH_ZONE_CLICK && mouse_last_item != DRAG_ITEM && SDL_GetTicks() - finger->start_time > TOUCH_HOLD_TIME &&
-            fabsf(finger->x - finger->start_x) < TOUCH_HOLD_MOVE && fabsf(finger->y - finger->start_y) < TOUCH_HOLD_MOVE)
+            !finger->dragging)
     {
         finger->zone = TOUCH_ZONE_HELD;
         mouse_down[BUTTON0] = FALSE;
@@ -737,6 +751,7 @@ void touch_event(SDL_Event* event)
         touch_seen = TRUE;
         touch_attach();
     }
+    touch_last_used = TRUE;
     x = event->tfinger.x * virtual_x;
     y = event->tfinger.y * virtual_y;
     repeat(i, TOUCH_MAX_FINGER)
@@ -761,6 +776,7 @@ void touch_event(SDL_Event* event)
         finger->start_x = x;
         finger->start_y = y;
         finger->start_time = SDL_GetTicks();
+        finger->dragging = FALSE;
         finger->zone = TOUCH_ZONE_NONE;
         // Windows go first, or whatever is in them couldn't be clicked...
         on_window = touch_window_at(x, y);
@@ -824,6 +840,8 @@ void touch_event(SDL_Event* event)
             mouse_idle_timer = 0;
             mouse_x = x;
             mouse_y = y;
+            // Once it moved it is a drag, even if it comes back to where it started...
+            if(touch_finger_moved(finger) > TOUCH_HOLD_MOVE) finger->dragging = TRUE;
         }
         else if(finger->zone == TOUCH_ZONE_CAMERA)
         {

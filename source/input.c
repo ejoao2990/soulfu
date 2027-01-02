@@ -610,6 +610,7 @@ void input_read(void)
                 break;
             case SDL_MOUSEMOTION:
                 if(event.motion.which == SDL_TOUCH_MOUSEID) break;  // Touches are handled by touch.c
+                touch_mouse_used();
                 mouse_idle_timer = 0;
                 if(display_full_screen)
                 {
@@ -802,6 +803,7 @@ void input_read(void)
 
             case SDL_MOUSEBUTTONUP:
                 if(event.button.which == SDL_TOUCH_MOUSEID) break;
+                touch_mouse_used();
                 mouse_idle_timer = 0;
                 i = (event.button.button-1);
                 if(i < MAX_MOUSE_BUTTON)
@@ -815,6 +817,7 @@ void input_read(void)
                 break;
             case SDL_MOUSEBUTTONDOWN:
                 if(event.button.which == SDL_TOUCH_MOUSEID) break;
+                touch_mouse_used();
                 mouse_idle_timer = 0;
                 i = (event.button.button-1);
                 if(i < MAX_MOUSE_BUTTON)

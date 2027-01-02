@@ -468,7 +468,7 @@ if(map_room_data[map_current_room][13] & MAP_ROOM_FLAG_OUTSIDE) {
       {
         display_string(cursor_target, x-7.5f, y-7.5f, 15);
       }
-      else
+      else if(!touch_hides_cursor())
       {
         if(mouse_down[BUTTON0])
         {
