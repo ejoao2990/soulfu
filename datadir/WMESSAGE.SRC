@@ -71,6 +71,7 @@ Refresh()
   sizex--
   offx = (screenx - (sizex * offx)) * 0.5
   SystemSet(SYS_MESSAGESIZE, 0, 0, sizex)
+  WTESTE.Gancho()
 
 
 
@@ -206,6 +207,7 @@ Refresh()
     titlesize = StringLength(StringLanguage(LANG_MESSAGE))
     WindowBorder(FALSE, 0.0, 5.7, titlesize,  1, BORDER_LOW_TITLE)
     WindowString(WHITE, 0.0, 0.1, StringLanguage(LANG_MESSAGE))
+    WTESTE.Botao(titlesize)
 
 
     // Gemstone status info...

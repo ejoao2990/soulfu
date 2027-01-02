@@ -13,6 +13,7 @@
 #define fastandugly_on    self.stat09l
 #define flip_pan_on       self.stat09h
 #define skip_intro_on     self.stat10l
+#define god_mode_on       self.stat10h
 
 //-----------------------------------------------------------------------
 Spawn()
@@ -33,6 +34,7 @@ Spawn()
   cartoon_mode      = FileReadByte(file, 100)
   fastandugly_on    = FileReadByte(file, 101)
   flip_pan_on       = FileReadByte(file, 102)
+  god_mode_on       = FileReadByte(file, 103)
   button_one = 0
 
 //-----------------------------------------------------------------------
@@ -61,6 +63,7 @@ Refresh()
     FileWriteByte(file, 100, cartoon_mode)
     FileWriteByte(file, 101, fastandugly_on)
     FileWriteByte(file, 102, flip_pan_on)
+    FileWriteByte(file, 103, god_mode_on)
 
 
     // Save settings and mark video as needing a test if changed...
@@ -101,11 +104,16 @@ Refresh()
 
 
   // Main window
-  WindowBorder(FALSE, -10.0, -8.5, 20, 17, BORDER_FULL)
+  WindowBorder(FALSE, -10.0, -8.5, 20, 18, BORDER_FULL)
 
 
   // Button images
-  button_one = ButtonImage(button_one, 0.0, 15.0, 20.0, 2.0, StringLanguage(LANG_SAVE_CHANGES))
+  button_one = ButtonImage(button_one, 0.0, 16.0, 20.0, 2.0, StringLanguage(LANG_SAVE_CHANGES))
+
+
+  // God mode (test panel)
+  god_mode_on = WindowYesBox(god_mode_on, 0.5, 15.0)
+  WindowString(White, 2.0, 15.0, "Modo Deus (F7)")
 
 
   // Skip intro on/off

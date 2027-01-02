@@ -1,0 +1,288 @@
+int Nome(int srf)
+  if(srf == "FILE:ABYSS000.SRF")
+    return "ABYSS000"
+  if(srf == "FILE:ABYSS001.SRF")
+    return "ABYSS001"
+  if(srf == "FILE:ABYSS002.SRF")
+    return "ABYSS002"
+  if(srf == "FILE:ABYSS003.SRF")
+    return "ABYSS003"
+  if(srf == "FILE:ABYSS004.SRF")
+    return "ABYSS004"
+  if(srf == "FILE:ABYSS005.SRF")
+    return "ABYSS005"
+  if(srf == "FILE:ABYSS006.SRF")
+    return "ABYSS006"
+  if(srf == "FILE:ABYSS007.SRF")
+    return "ABYSS007"
+  if(srf == "FILE:ABYSS008.SRF")
+    return "ABYSS008"
+  if(srf == "FILE:ABYSS009.SRF")
+    return "ABYSS009"
+  if(srf == "FILE:ABYSS010.SRF")
+    return "ABYSS010"
+  if(srf == "FILE:ABYSS011.SRF")
+    return "ABYSS011"
+  if(srf == "FILE:ABYSS012.SRF")
+    return "ABYSS012"
+  if(srf == "FILE:ABYSS013.SRF")
+    return "ABYSS013"
+  if(srf == "FILE:ABYSS014.SRF")
+    return "ABYSS014"
+  if(srf == "FILE:ABYSSST0.SRF")
+    return "ABYSSST0"
+  if(srf == "FILE:ARENA000.SRF")
+    return "ARENA000"
+  if(srf == "FILE:CAVES000.SRF")
+    return "CAVES000"
+  if(srf == "FILE:CAVES001.SRF")
+    return "CAVES001"
+  if(srf == "FILE:CAVES002.SRF")
+    return "CAVES002"
+  if(srf == "FILE:CAVES003.SRF")
+    return "CAVES003"
+  if(srf == "FILE:CAVES004.SRF")
+    return "CAVES004"
+  if(srf == "FILE:CAVES005.SRF")
+    return "CAVES005"
+  if(srf == "FILE:CAVES006.SRF")
+    return "CAVES006"
+  if(srf == "FILE:CAVES007.SRF")
+    return "CAVES007"
+  if(srf == "FILE:CAVES008.SRF")
+    return "CAVES008"
+  if(srf == "FILE:CAVES009.SRF")
+    return "CAVES009"
+  if(srf == "FILE:CAVES010.SRF")
+    return "CAVES010"
+  if(srf == "FILE:CAVES011.SRF")
+    return "CAVES011"
+  if(srf == "FILE:CAVES012.SRF")
+    return "CAVES012"
+  if(srf == "FILE:CAVES013.SRF")
+    return "CAVES013"
+  if(srf == "FILE:CAVES014.SRF")
+    return "CAVES014"
+  if(srf == "FILE:CAVES015.SRF")
+    return "CAVES015"
+  if(srf == "FILE:CAVES016.SRF")
+    return "CAVES016"
+  if(srf == "FILE:CAVESBS0.SRF")
+    return "CAVESBS0"
+  if(srf == "FILE:CAVESBS1.SRF")
+    return "CAVESBS1"
+  if(srf == "FILE:CAVESST0.SRF")
+    return "CAVESST0"
+  if(srf == "FILE:CAVESTN0.SRF")
+    return "CAVESTN0"
+  if(srf == "FILE:CAVESVR0.SRF")
+    return "CAVESVR0"
+  if(srf == "FILE:CELLR000.SRF")
+    return "CELLR000"
+  if(srf == "FILE:CELLR001.SRF")
+    return "CELLR001"
+  if(srf == "FILE:CELLR002.SRF")
+    return "CELLR002"
+  if(srf == "FILE:CELLR003.SRF")
+    return "CELLR003"
+  if(srf == "FILE:CELLR004.SRF")
+    return "CELLR004"
+  if(srf == "FILE:CELLR005.SRF")
+    return "CELLR005"
+  if(srf == "FILE:CELLR006.SRF")
+    return "CELLR006"
+  if(srf == "FILE:CELLR007.SRF")
+    return "CELLR007"
+  if(srf == "FILE:CELLR008.SRF")
+    return "CELLR008"
+  if(srf == "FILE:CELLR009.SRF")
+    return "CELLR009"
+  if(srf == "FILE:CELLRBS0.SRF")
+    return "CELLRBS0"
+  if(srf == "FILE:CELLRBS1.SRF")
+    return "CELLRBS1"
+  if(srf == "FILE:CELLRST0.SRF")
+    return "CELLRST0"
+  if(srf == "FILE:LOWER000.SRF")
+    return "LOWER000"
+  if(srf == "FILE:LOWER001.SRF")
+    return "LOWER001"
+  if(srf == "FILE:LOWER002.SRF")
+    return "LOWER002"
+  if(srf == "FILE:LOWER003.SRF")
+    return "LOWER003"
+  if(srf == "FILE:LOWER004.SRF")
+    return "LOWER004"
+  if(srf == "FILE:LOWER005.SRF")
+    return "LOWER005"
+  if(srf == "FILE:LOWER006.SRF")
+    return "LOWER006"
+  if(srf == "FILE:LOWER007.SRF")
+    return "LOWER007"
+  if(srf == "FILE:LOWER008.SRF")
+    return "LOWER008"
+  if(srf == "FILE:LOWER009.SRF")
+    return "LOWER009"
+  if(srf == "FILE:LOWER010.SRF")
+    return "LOWER010"
+  if(srf == "FILE:LOWER011.SRF")
+    return "LOWER011"
+  if(srf == "FILE:LOWER012.SRF")
+    return "LOWER012"
+  if(srf == "FILE:LOWER013.SRF")
+    return "LOWER013"
+  if(srf == "FILE:LOWER014.SRF")
+    return "LOWER014"
+  if(srf == "FILE:LOWERBS0.SRF")
+    return "LOWERBS0"
+  if(srf == "FILE:LOWERBS1.SRF")
+    return "LOWERBS1"
+  if(srf == "FILE:LOWERST0.SRF")
+    return "LOWERST0"
+  if(srf == "FILE:LOWERVR0.SRF")
+    return "LOWERVR0"
+  if(srf == "FILE:MINES000.SRF")
+    return "MINES000"
+  if(srf == "FILE:MINES001.SRF")
+    return "MINES001"
+  if(srf == "FILE:MINES002.SRF")
+    return "MINES002"
+  if(srf == "FILE:MINES003.SRF")
+    return "MINES003"
+  if(srf == "FILE:MINES004.SRF")
+    return "MINES004"
+  if(srf == "FILE:MINES005.SRF")
+    return "MINES005"
+  if(srf == "FILE:MINES006.SRF")
+    return "MINES006"
+  if(srf == "FILE:MINES007.SRF")
+    return "MINES007"
+  if(srf == "FILE:MINES008.SRF")
+    return "MINES008"
+  if(srf == "FILE:MINES009.SRF")
+    return "MINES009"
+  if(srf == "FILE:MINES010.SRF")
+    return "MINES010"
+  if(srf == "FILE:MINES011.SRF")
+    return "MINES011"
+  if(srf == "FILE:MINES012.SRF")
+    return "MINES012"
+  if(srf == "FILE:MINESBS0.SRF")
+    return "MINESBS0"
+  if(srf == "FILE:MINESBS1.SRF")
+    return "MINESBS1"
+  if(srf == "FILE:MINESTN0.SRF")
+    return "MINESTN0"
+  if(srf == "FILE:MINESVR0.SRF")
+    return "MINESVR0"
+  if(srf == "FILE:SEWER000.SRF")
+    return "SEWER000"
+  if(srf == "FILE:SEWER001.SRF")
+    return "SEWER001"
+  if(srf == "FILE:SEWER002.SRF")
+    return "SEWER002"
+  if(srf == "FILE:SEWER003.SRF")
+    return "SEWER003"
+  if(srf == "FILE:SEWER004.SRF")
+    return "SEWER004"
+  if(srf == "FILE:SEWER005.SRF")
+    return "SEWER005"
+  if(srf == "FILE:SEWER006.SRF")
+    return "SEWER006"
+  if(srf == "FILE:SEWER007.SRF")
+    return "SEWER007"
+  if(srf == "FILE:SEWER008.SRF")
+    return "SEWER008"
+  if(srf == "FILE:SEWER009.SRF")
+    return "SEWER009"
+  if(srf == "FILE:SEWER010.SRF")
+    return "SEWER010"
+  if(srf == "FILE:SEWER011.SRF")
+    return "SEWER011"
+  if(srf == "FILE:SEWER012.SRF")
+    return "SEWER012"
+  if(srf == "FILE:SEWER013.SRF")
+    return "SEWER013"
+  if(srf == "FILE:SEWER014.SRF")
+    return "SEWER014"
+  if(srf == "FILE:SEWER015.SRF")
+    return "SEWER015"
+  if(srf == "FILE:SEWER016.SRF")
+    return "SEWER016"
+  if(srf == "FILE:SEWERBS0.SRF")
+    return "SEWERBS0"
+  if(srf == "FILE:SEWERBS1.SRF")
+    return "SEWERBS1"
+  if(srf == "FILE:SEWERST0.SRF")
+    return "SEWERST0"
+  if(srf == "FILE:TOWN000.SRF")
+    return "TOWN000"
+  if(srf == "FILE:TOWN001.SRF")
+    return "TOWN001"
+  if(srf == "FILE:TOWN002.SRF")
+    return "TOWN002"
+  if(srf == "FILE:TOWN003.SRF")
+    return "TOWN003"
+  if(srf == "FILE:TOWN004.SRF")
+    return "TOWN004"
+  if(srf == "FILE:TOWN005.SRF")
+    return "TOWN005"
+  if(srf == "FILE:TOWN006.SRF")
+    return "TOWN006"
+  if(srf == "FILE:TOWN007.SRF")
+    return "TOWN007"
+  if(srf == "FILE:TOWNST0.SRF")
+    return "TOWNST0"
+  if(srf == "FILE:TOWNVR0.SRF")
+    return "TOWNVR0"
+  if(srf == "FILE:UPPER000.SRF")
+    return "UPPER000"
+  if(srf == "FILE:UPPER001.SRF")
+    return "UPPER001"
+  if(srf == "FILE:UPPER002.SRF")
+    return "UPPER002"
+  if(srf == "FILE:UPPER003.SRF")
+    return "UPPER003"
+  if(srf == "FILE:UPPER004.SRF")
+    return "UPPER004"
+  if(srf == "FILE:UPPER005.SRF")
+    return "UPPER005"
+  if(srf == "FILE:UPPER006.SRF")
+    return "UPPER006"
+  if(srf == "FILE:UPPER007.SRF")
+    return "UPPER007"
+  if(srf == "FILE:UPPER008.SRF")
+    return "UPPER008"
+  if(srf == "FILE:UPPER009.SRF")
+    return "UPPER009"
+  if(srf == "FILE:UPPER010.SRF")
+    return "UPPER010"
+  if(srf == "FILE:UPPER011.SRF")
+    return "UPPER011"
+  if(srf == "FILE:UPPER012.SRF")
+    return "UPPER012"
+  if(srf == "FILE:UPPER013.SRF")
+    return "UPPER013"
+  if(srf == "FILE:UPPER014.SRF")
+    return "UPPER014"
+  if(srf == "FILE:UPPER015.SRF")
+    return "UPPER015"
+  if(srf == "FILE:UPPER016.SRF")
+    return "UPPER016"
+  if(srf == "FILE:UPPER017.SRF")
+    return "UPPER017"
+  if(srf == "FILE:UPPER018.SRF")
+    return "UPPER018"
+  if(srf == "FILE:UPPERBS0.SRF")
+    return "UPPERBS0"
+  if(srf == "FILE:UPPERBS1.SRF")
+    return "UPPERBS1"
+  if(srf == "FILE:UPPERBS2.SRF")
+    return "UPPERBS2"
+  if(srf == "FILE:UPPERST0.SRF")
+    return "UPPERST0"
+  if(srf == "FILE:UPPERVR0.SRF")
+    return "UPPERVR0"
+  return "Sala"
+
+//----
